@@ -54,8 +54,8 @@ export const useSfx = () => {
   const { sound } = useSettings();
 
   return useCallback(
-    (name: SfxName) => {
-      if (!sound || !unlocked || !ctx) return;
+    (name: SfxName, enabled = sound) => {
+      if (!enabled || !unlocked || !ctx) return;
       const buf = buffers.get(name);
       if (!buf) return;
       const source = ctx.createBufferSource();

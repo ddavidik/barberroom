@@ -6,6 +6,7 @@ import appCss from "~/styles/app.css?url";
 import { useRevealOnScroll } from "~/hooks/useReveal";
 import { SettingsProvider } from "~/context/SettingsContext";
 import { OptionsMenu } from "~/components/OptionsMenu";
+import { useSfx } from "~/hooks/useSfx";
 import site from "@content/site.json";
 
 const RootComponent = () => {
@@ -13,19 +14,11 @@ const RootComponent = () => {
 
   return (
     <SettingsProvider>
+      <a className="skip-link" href="#main-content">
+        {site.cs.ui.skip}
+      </a>
       {/* Fixed logo — home button on every game screen */}
-      <Link
-        to="/"
-        aria-label="Barber Room — domů"
-        className="fixed top-4 left-5 z-50 flex items-center gap-3"
-      >
-        <img
-          src="/images/logo-trans.png"
-          alt=""
-          aria-hidden="true"
-          className="h-10 w-auto transition-transform duration-200 hover:scale-105"
-        />
-      </Link>
+      <HomeLink />
 
       {/* Options menu — gear, top-right on every game screen */}
       <OptionsMenu />
@@ -34,6 +27,15 @@ const RootComponent = () => {
         <Outlet />
       </main>
     </SettingsProvider>
+  );
+};
+
+const HomeLink = () => {
+  const play = useSfx();
+  return (
+    <Link to="/" aria-label={site.cs.ui.home} className="home-link" onClick={() => play("back")}>
+      <img src="/images/logo-trans.png" alt="" className="h-10 w-auto" />
+    </Link>
   );
 };
 
@@ -77,6 +79,20 @@ export const Route = createRootRoute({
       { name: "twitter:image", content: `${site.seo.siteUrl}${site.seo.ogImage}` },
     ],
     links: [
+      {
+        rel: "preload",
+        href: "/fonts/ChakraPetch-Bold.ttf",
+        as: "font",
+        type: "font/ttf",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/Nunito-ExtraLight.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/images/logo-trans.png", type: "image/png" },
     ],
@@ -86,9 +102,9 @@ export const Route = createRootRoute({
   notFoundComponent: () => (
     <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
       <h1 className="font-graffiti neon-text-dim text-[clamp(3rem,10vw,6rem)]">404</h1>
-      <p className="text-(--text-secondary)">Stránka nenalezena</p>
+      <p className="text-(--text-secondary)">{site.cs.ui.notFound}</p>
       <a href="/" className="btn-neon-metal">
-        Domů
+        {site.cs.ui.homeCta}
       </a>
     </div>
   ),

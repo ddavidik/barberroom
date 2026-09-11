@@ -14,6 +14,7 @@ const GLITCH_MS = 900;
 
 const CharacterSelectPage = () => {
   const navigate = useNavigate();
+  const { barber: initialBarber } = Route.useSearch();
   const play = useSfx();
   const [pendingName, setPendingName] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -30,6 +31,10 @@ const CharacterSelectPage = () => {
       if (pendingName !== null) return;
       const barber = barbers.find((b) => b.id === barberId);
       if (!barber) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        void navigate({ to: "/book", search: { barber: barberId } });
+        return;
+      }
       play("glitch");
       setPendingName(barber.name);
       timerRef.current = window.setTimeout(() => {
@@ -41,14 +46,22 @@ const CharacterSelectPage = () => {
 
   return (
     <>
-      <BarberSelect onBook={openBook} />
+      <BarberSelect onBook={openBook} initialBarber={initialBarber} />
       {/* Hand-off FX — barber name glitch before the reserve screen */}
-      {pendingName && <GlitchTransition label={pendingName} durationMs={GLITCH_MS} />}
+      {pendingName && (
+        <GlitchTransition label={pendingName} durationMs={GLITCH_MS} variant="character" />
+      )}
     </>
   );
 };
 
 export const Route = createFileRoute("/barbers")({
+  validateSearch: (search: Record<string, unknown>): { barber?: string } => ({
+    barber:
+      typeof search.barber === "string" && barbers.some((barber) => barber.id === search.barber)
+        ? search.barber
+        : undefined,
+  }),
   head: () => ({
     meta: [{ title: `${site.cs.barbers.heading} — ${site.seo.siteName}` }],
   }),

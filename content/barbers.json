@@ -16,22 +16,22 @@
     "services": [
       {
         "id": "haircut",
-        "label": "Haircut",
+        "label": "Střih vlasů",
         "reservioServiceId": "85a76200-a5ae-4954-8095-27ef87649b0b"
       },
       {
         "id": "beard",
-        "label": "Beard Trim",
+        "label": "Úprava vousů",
         "reservioServiceId": "22e0e310-28cb-403c-af40-5b1bc14928e5"
       },
       {
         "id": "combo",
-        "label": "Haircut + Beard Trim",
+        "label": "Vlasy + vousy",
         "reservioServiceId": "bb3eef8c-f15e-4c14-a3d9-d263062fe9a9"
       },
       {
         "id": "kids",
-        "label": "Kids",
+        "label": "Dětský střih",
         "reservioServiceId": "ee6399f7-9391-4744-b360-501011e0db48"
       }
     ],
@@ -58,32 +58,32 @@
     "services": [
       {
         "id": "haircut",
-        "label": "Haircut",
+        "label": "Střih vlasů",
         "reservioServiceId": "ad2cde0e-38b1-44b9-bd97-191c651b9bfd"
       },
       {
         "id": "beard",
-        "label": "Beard Trim",
+        "label": "Úprava vousů",
         "reservioServiceId": "ae8a8562-e8a9-4f5e-848f-f293fa2e6c81"
       },
       {
         "id": "haircut&beard",
-        "label": "Haircut + Beard Trim",
+        "label": "Vlasy + vousy",
         "reservioServiceId": "9147de24-bf98-4b78-bfb4-4452785d229c"
       },
       {
         "id": "kids",
-        "label": "Kids (do 10 let)",
+        "label": "Dětský střih do 10 let",
         "reservioServiceId": "c7713bf5-a93c-4cba-a4a3-074a4793388d"
       },
       {
         "id": "beard&color",
-        "label": "Beard Trim + Color",
+        "label": "Vousy + barva",
         "reservioServiceId": "e58a58ba-bad8-412a-ad3a-d378b3f0d5ec"
       },
       {
         "id": "haircut&beard&color",
-        "label": "Haircut + Beard Trim + Color",
+        "label": "Vlasy + vousy + barva",
         "reservioServiceId": "0e76bc90-76df-4897-b8d6-3553ac609315"
       }
     ],
@@ -106,17 +106,17 @@
     "services": [
       {
         "id": "haircut",
-        "label": "Haircut",
+        "label": "Střih vlasů",
         "reservioServiceId": ""
       },
       {
         "id": "beard",
-        "label": "Beard Trim",
+        "label": "Úprava vousů",
         "reservioServiceId": ""
       },
       {
         "id": "combo",
-        "label": "Haircut + Beard Trim",
+        "label": "Vlasy + vousy",
         "reservioServiceId": ""
       }
     ],

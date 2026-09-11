@@ -1,137 +1,82 @@
-import { clsx } from "clsx";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { Barber } from "~/components/BarberCard";
 import { GlitchTransition } from "~/components/GlitchTransition";
 import { useSfx } from "~/hooks/useSfx";
+import site from "@content/site.json";
 
-type BookableService = Barber["services"][number];
-
-type BookingCopy = {
-  serviceSelect: {
-    heading: string;
-    confirmCta: string;
-    backCta: string;
-    loadingCta: string;
-  };
-  freezerFallback: {
-    cta: string;
-  };
+type Props = { barber: Barber; onBack: () => void };
+const PORTAL_MS = 900;
+export const buildTargetUrl = (barber: Barber, service: Barber["services"][number]): string => {
+  if (!service.reservioServiceId || !barber.reservioUrl) return barber.igUrl;
+  const url = new URL(`${barber.reservioUrl.replace(/\/+$/, "")}/booking`);
+  url.searchParams.set("step", "2");
+  url.searchParams.set("serviceId", service.reservioServiceId);
+  if (barber.reservioResourceId) url.searchParams.set("resourceId", barber.reservioResourceId);
+  return url.toString();
 };
-
-type Props = {
-  barber: Barber;
-  copy: BookingCopy;
-  onBack: () => void;
-  onDone: () => void;
-};
-
-// Brief in-page beat before hand-off — full glitch/flash FX lands in Phase 4
-const TRANSITION_MS = 900;
-
-const buildTargetUrl = (barber: Barber, service: BookableService): string => {
-  if (!service.reservioServiceId) return barber.igUrl;
-
-  const base = barber.reservioUrl.endsWith("/") ? barber.reservioUrl : `${barber.reservioUrl}/`;
-  // resourceId pins the staff member (skips Reservio's "Kdokoliv dostupný" picker when the barber is solo)
-  const resource = barber.reservioResourceId
-    ? `&resourceId=${encodeURIComponent(barber.reservioResourceId)}`
-    : "";
-  return `${base}/booking?step=2&serviceId=${encodeURIComponent(service.reservioServiceId)}${resource}`;
-};
-
-export const ServiceSelect = ({ barber, copy, onBack, onDone }: Props) => {
-  const { heading, confirmCta, backCta, loadingCta } = copy.serviceSelect;
-  const { cta: fallbackCta } = copy.freezerFallback;
+export const ServiceSelect = ({ barber, onBack }: Props) => {
+  const [portal, setPortal] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const play = useSfx();
-
-  const hasReservio = barber.services.some((s) => s.reservioServiceId !== "");
-  const [pending, setPending] = useState<BookableService | null>(null);
-  const timerRef = useRef<number | null>(null);
-
   useEffect(
     () => () => {
-      if (timerRef.current !== null) clearTimeout(timerRef.current);
+      if (timer.current) clearTimeout(timer.current);
     },
     [],
   );
-
-  const handleSelect = (service: BookableService) => {
-    if (pending) return;
+  const feedback = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
+      return;
     play("glitch");
-    setPending(service);
-    const url = buildTargetUrl(barber, service);
-    timerRef.current = window.setTimeout(() => {
-      window.open(url, "_blank", "noopener,noreferrer");
-      setPending(null);
-      onDone();
-    }, TRANSITION_MS);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    event.preventDefault();
+    if (timer.current) return;
+    const destination = event.currentTarget.href;
+    setPortal(true);
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      setPortal(false);
+      window.location.assign(destination);
+    }, PORTAL_MS);
   };
-
   return (
-    <div className="relative flex flex-col p-6 md:p-8" aria-busy={pending !== null}>
-      {/* Header */}
-      <p className="kicker-yellow mb-2">{barber.name}</p>
-      <h2 className="font-graffiti text-(--neon-yellow) mb-1 text-[clamp(1.5rem,4vw,2.1rem)] leading-[1.15]">
-        {heading}
-      </h2>
-
-      {/* Service list */}
-      <ul role="list" className="flex flex-col gap-3 mt-5 mb-2">
+    <div className="service-panel">
+      <h1>{site.cs.booking.serviceSelect.heading}</h1>
+      <p className="service-hint">{site.cs.ui.serviceHint}</p>
+      <ul className="service-list">
         {barber.services.map((service) => (
           <li key={service.id}>
-            <button
-              type="button"
-              disabled={pending !== null}
-              onClick={() => handleSelect(service)}
-              className="service-option flex w-full items-center justify-between gap-4 border border-(--surface-card-edge) bg-[rgba(255,247,0,0.04)] px-4 py-3 text-left text-(--text-on-card) cursor-pointer"
+            <a
+              className="service-option"
+              href={buildTargetUrl(barber, service)}
+              rel="noopener noreferrer"
+              onClick={feedback}
             >
-              <span className="font-graffiti text-[1.05rem] tracking-[0.04em]">
-                {service.label}
+              <span>{service.label}</span>
+              <span className="service-destination">
+                {service.reservioServiceId && barber.reservioUrl
+                  ? site.cs.ui.reservio
+                  : site.cs.ui.instagram}
+                <span aria-hidden="true">↗</span>
               </span>
-              <span className="flex items-center gap-2 shrink-0">
-                <span
-                  className={clsx(
-                    "text-xs font-bold uppercase tracking-[0.15em]",
-                    hasReservio ? "text-(--accent-yellow)" : "text-(--text-on-card-muted)",
-                  )}
-                >
-                  {hasReservio ? confirmCta : fallbackCta}
-                </span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="text-(--neon-yellow)"
-                >
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </span>
-            </button>
+            </a>
           </li>
         ))}
       </ul>
-
-      {/* Back */}
+      <p className="handoff-note">{site.cs.ui.handoffNote}</p>
       <button
+        className="text-button"
         type="button"
         onClick={() => {
           play("back");
           onBack();
         }}
-        disabled={pending !== null}
-        className="self-start mt-2 cursor-pointer border-none bg-none p-0 font-[system-ui,sans-serif] text-[0.85rem] text-(--text-on-card-muted) underline underline-offset-3 transition-colors duration-200 hover:text-(--accent-yellow)"
       >
-        ← {backCta}
+        ← {site.cs.booking.serviceSelect.backCta}
       </button>
-
-      {/* Transition FX — glitch/flash beat before the redirect */}
-      {pending && <GlitchTransition label={loadingCta} durationMs={TRANSITION_MS} />}
+      {portal && (
+        <GlitchTransition label={site.cs.ui.portal} durationMs={PORTAL_MS} variant="character" />
+      )}
     </div>
   );
 };

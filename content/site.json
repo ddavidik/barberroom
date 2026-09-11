@@ -10,7 +10,7 @@
   },
   "cs": {
     "nav": {
-      "barbers": "Barbers",
+      "barbers": "Barbeři",
       "contact": "Kontakt"
     },
     "about": {
@@ -19,25 +19,25 @@
       "body": "Barber Room je místo, kde se setkává řemeslo s ulicí. Žádné zbytečnosti, jen ostrá práce, správná muzika a parta lidí, co to berou vážně. Uvnitř se střihá s chirurgickou přesností, ale zároveň se občas stane, že ti barber během cutu vysvětlí, proč bys měl investovat do pštrosí farmy v Portugalsku. Vždycky to dává až podezřele velký smysl."
     },
     "barbers": {
-      "label": "Barbers",
-      "heading": "CHOOSE YOUR BARBER",
-      "bookCta": "Rezervovat"
+      "label": "Barbeři",
+      "heading": "Vyber svého barbera",
+      "bookCta": "Vybrat službu"
     },
     "flow": {
       "start": {
-        "cta": "Rezervuj se",
+        "cta": "Vybrat barbera",
         "addressLine": "Vyšehradská 413/7, 128 00 Nové Město"
       }
     },
     "booking": {
       "barberSelect": {
-        "heading": "CHOOSE YOUR BARBER"
+        "heading": "Vyber svého barbera"
       },
       "serviceSelect": {
-        "heading": "Vyber svoji úpravu",
+        "heading": "Co to bude?",
         "confirmCta": "Rezervovat",
-        "backCta": "Zpátky na barbery",
-        "loadingCta": "Pokračování na křesle..."
+        "backCta": "Změnit barbera",
+        "loadingCta": "Vstupuješ do rezervace"
       },
       "freezerFallback": {
         "cta": "Napiš mi na Instagram"
@@ -58,6 +58,32 @@
       "addressCity": "128 00 Nové Město",
       "reservio": "Rezervuj přes Reservio",
       "copyright": "© 2026 Barber Room"
+    },
+    "ui": {
+      "home": "Barber Room — domů",
+      "homeCta": "Domů",
+      "notFound": "Stránka nenalezena",
+      "skip": "Přejít na obsah",
+      "brand": ["BARBER", "ROOM"],
+      "location": "PRAHA / VYŠEHRADSKÁ",
+      "steps": ["Barber", "Služba", "Rezervace"],
+      "progress": "Postup rezervace",
+      "newTab": "Otevře se v nové kartě",
+      "selected": "Vybráno",
+      "select": "Vybrat",
+      "profile": "Více o barberovi",
+      "rosterHint": "Vyber si parťáka. O zbytek se postaráme.",
+      "serviceHint": "Vyber službu. Termín doladíš přímo s barberem.",
+      "reservio": "Reservio",
+      "instagram": "Instagram DM",
+      "back": "Zpět",
+      "portal": "Vstupuješ do rezervace",
+      "shopTag": "ŘEMESLO × ULICE",
+      "serviceStep": "02 / VYBER SLUŽBU",
+      "barberStep": "01 / VYBER BARBERA",
+      "previousBarber": "Předchozí barber",
+      "nextBarber": "Další barber",
+      "handoffNote": "Pokračuješ na rezervační stránku nebo Instagram."
     }
   }
 }

@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { createFileRoute, Navigate, useNavigate } from "@tanstack/react-router";
+import { BookingProgress } from "~/components/BookingProgress";
 import { ServiceSelect } from "~/components/ServiceSelect";
 import barbersData from "@content/barbers.json";
 import type { Barber } from "~/components/BarberCard";
@@ -20,22 +21,33 @@ const BookPage = () => {
   const navigate = useNavigate();
 
   const activeBarber = barbers.find((b) => b.id === barberId);
-  const backToBarbers = useCallback(() => navigate({ to: "/barbers" }), [navigate]);
+  const backToBarbers = useCallback(
+    () => navigate({ to: "/barbers", search: { barber: barberId } }),
+    [navigate, barberId],
+  );
 
   // Unknown/missing barber — straight back to character select
   if (!activeBarber) return <Navigate to="/barbers" replace />;
 
   return (
-    <div className="relative flex h-dvh flex-col items-center justify-center overflow-hidden px-4 py-14">
-      <div className="w-full max-w-xl relative overflow-hidden bg-(--surface-card) border border-(--surface-card-edge) border-t-2 border-t-[rgba(255,247,0,0.15)] shadow-[0_8px_48px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,247,0,0.08),0_0_40px_rgba(255,34,0,0.25)]">
-        <ServiceSelect
-          barber={activeBarber}
-          copy={site.cs.booking}
-          onBack={backToBarbers}
-          onDone={() => {}}
-        />
+    <section className="game-screen booking-screen">
+      <BookingProgress step={1} barber={barberId} />
+      <div className="booking-layout">
+        <aside className="booking-identity">
+          <img
+            src={activeBarber.photo}
+            alt=""
+            style={{ objectPosition: activeBarber.photoPosition }}
+          />
+          <div>
+            <p className="kicker-yellow">{site.cs.ui.selected}</p>
+            <h2>{activeBarber.name}</h2>
+            <p>{activeBarber.skill}</p>
+          </div>
+        </aside>
+        <ServiceSelect barber={activeBarber} onBack={backToBarbers} />
       </div>
-    </div>
+    </section>
   );
 };
 

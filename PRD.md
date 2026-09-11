@@ -1,6 +1,6 @@
 # Barber Room — character-select booking
 
-Status: interview decisions captured, 2026-09-11; final shared-direction confirmation pending. This document comes before implementation.
+Status: original booking redesign implemented; immersive title/menu direction approved, pending implementation, 2026-09-11.
 
 ## Product intent
 
@@ -24,8 +24,8 @@ Serve new visitors choosing a barber by personality and returning customers who 
 
 ## Proposed experience
 
-1. **Entrance:** recognizable neon BARBER ROOM wordmark, grey metal backdrop, readable location and a direct Czech booking action. No mandatory intro animation.
-2. **Choose barber:** a game roster with consistent photo character cards for all three barbers, name, short personality line, clear selected state and explicit continue action. Keyboard and touch must work without discovering hidden controls. Preserve existing 3D assets for a later, coherent 3D/arcade character upgrade.
+1. **Entrance and menu:** full-screen title composition with the neon BARBER ROOM wordmark, grey metal backdrop and dog mascot as the central retro game hero. A Czech press-to-start action reveals the full-screen main menu over the same scene. No timed wait is required before starting. See the immersive-menu decision below.
+2. **Choose barber:** a game roster with consistent character cards for all three barbers, name, short personality line, clear selected state and explicit continue action. Upgrade photo artwork to recognizable 2.5D retro sprites; keep photos as fallback until the sprite set is ready. Keyboard and touch must work without discovering hidden controls. Preserve existing 3D assets without requiring them in the booking flow.
 3. **Choose service:** keep the chosen barber visible; show that barber's actual services and a clear route back. Identify the destination before leaving: Reservio or Instagram.
 4. **Handoff:** selecting a service links directly to its Reservio or Instagram destination; do not add a mandatory confirmation screen. Label the destination on each service action. Preserve verified service/staff IDs for Reservio. Do not assume Instagram supports prefilled DMs or silently claim the chosen service was sent.
 5. **Portal feedback:** retain the screen-flicker game cue, refined into a brief, low-intensity transition without rapid repeated flashes. External navigation must remain reliable and must not wait for a timer-based popup. Respect reduced motion by suppressing flicker. Treat the effect as progressive decoration; standard links must still support keyboard use, new-tab actions and navigation without the effect.
@@ -77,4 +77,41 @@ Exclusions for this pass: a custom booking engine, live availability aggregation
 
 ### Final direction check
 
-Confirm this scope before the design and consistency rewrites. Sound off by default is a proposed implementation default, not an independently confirmed user preference.
+User approved implementation and visual refinements. Sound off by default is adopted as the implementation default; saved user preferences remain respected.
+
+## Follow-up refinement — approved
+
+Restore the sliding photo carousel while retaining the portrait selector. Enlarge the dog and black home emblem; restore a one-time neon switch-on effect. Keep the dog stable while expanding the story. Use a longer visible portal (1.2 seconds), followed by same-tab service navigation without a delayed popup. Make the first booking step a link back to the selected barber. Reduced motion remains supported.
+
+## Immersive title and menu — approved direction
+
+This section supersedes earlier entrance and future-character scope. The Doom and Duke Nukem screenshots are composition and atmosphere references, not literal UI copy or supplied production assets.
+
+### Confirmed by the user
+
+- Full-screen title screen with press-to-start, followed by a full-screen menu.
+- Integrate the existing dog identity as the hero of the scene, in the compositional role of the game protagonist.
+- Use recognizable 2.5D retro sprites for barbers. Restrained animation; no elaborate animation system required.
+- Retain the proposed menu and specific-barber-first booking journey.
+
+### Proposed implementation details
+
+- Title: neon shop name, industrial backdrop, hero dog and `VSTOUPIT` button with `Klikni nebo stiskni Enter`. Start works immediately by touch, click or keyboard. Preserve the existing neon light-up effect.
+- Menu: dim the same artwork behind readable options. On mobile, protect menu legibility by moving/cropping the hero art rather than covering labels.
+- Selection markers: flank the active menu option with matching 2.5D retro barber-tool sprites, preserving the paired-marker composition from the supplied skull reference. Adopt mirrored straight razors as the design default: chunky dimensional pixel shading, steel blades, dark handles and yellow highlights consistent with the character artwork. Use the same pair across menu screens. Reserve marker space so moving selection never shifts labels; scale markers down on mobile without clipping text. Mouse hover and keyboard focus move the pair together; touch actions activate directly without requiring a first selection tap. Mark sprites decorative and keep a visible text/focus treatment as well. No continuous spinning or elaborate animation.
+- `REZERVOVAT` → existing barber roster → selected barber's service list → existing Reservio or Instagram handoff.
+- `O NÁS` → shop story and team information, with a return to the main menu.
+- `KDE NÁS NAJDEŠ` → confirmed address, directions and available contact details. Show opening hours only when provided by the owner.
+- `NASTAVENÍ` → sound and effects controls. Keep current default-muted behavior and saved preferences; pressing start does not silently enable sound.
+- Add `NAŠE PRÁCE` only when portfolio assets are available. No empty menu entries or decorative save/load/quit actions.
+- Show the start gate once per tab session. Returning from the roster goes directly to the menu; direct booking links bypass the gate.
+- Dog art direction: recognizable original face and silhouette, barber apron and oversized clippers, dimensional pixel shading, yellow key light and red rim light. Establish one coherent visual treatment before producing the full barber roster.
+- Sprite delivery: transparent raster images, optionally a small sprite sheet for a selection pose. Use HTML/CSS for menu, layering and restrained motion. Live Three.js rendering and Blender production are not requirements; retain existing work for possible future use.
+
+### Additional acceptance criteria
+
+- Start is a real accessible button, immediately usable without waiting for artwork or animation; Enter activates it without hijacking focused links or settings.
+- Menu and supporting screens support keyboard focus, touch and a clear back action. Reduced motion remains respected.
+- The dog and menu fit desktop and mobile compositions; short viewports and enlarged text can scroll without clipped actions.
+- Returning to the menu preserves the user's booking context and does not repeatedly show press-to-start.
+- Sprite failure falls back to usable portraits; no WebGL dependency blocks booking.

@@ -2,7 +2,9 @@
 
 ## Fonts
 
-- **TT Octosquares Trial** — headings. Self-hosted variable woff. Used under trial license from TypeType. Replace with licensed version before commercial launch.
+- **Chakra Petch Bold** — headings and controls. Self-hosted, SIL Open Font License 1.1. [Source](https://github.com/google/fonts/tree/main/ofl/chakrapetch). License: `public/fonts/ChakraPetch-OFL.txt`.
+- **Nunito ExtraLight** — neon wordmark, weight 200. Self-hosted, SIL Open Font License 1.1. [Source](https://github.com/google/fonts/tree/main/ofl/nunito). License: `public/fonts/Nunito-OFL.txt`.
+- Legacy TT Octosquares Trial asset is retained but no longer loaded or used by the site.
 
 ## SFX
 

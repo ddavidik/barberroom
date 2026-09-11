@@ -40,12 +40,12 @@ export const OptionsMenu = () => {
   }, [open]);
 
   const toggle = () => {
-    if (!open) play("back");
+    play(open ? "back" : "select");
     setOpen((o) => !o);
   };
 
   return (
-    <div className="fixed top-4 right-5 z-50">
+    <div className="settings-menu">
       <button
         ref={gearRef}
         type="button"
@@ -53,7 +53,7 @@ export const OptionsMenu = () => {
         aria-label={opts.label}
         aria-haspopup="menu"
         aria-expanded={open}
-        className={`flex items-center justify-center w-10 h-10 cursor-pointer border-2 border-[rgba(255,247,0,0.5)] bg-[rgba(17,19,24,0.7)] text-(--neon-yellow) shadow-[0_0_12px_rgba(255,34,0,0.3)] backdrop-blur-[4px] transition-transform duration-200 hover:scale-105 ${open ? "rotate-45" : "hover:rotate-45"}`}
+        className={`flex items-center justify-center w-11 h-11 cursor-pointer border-2 border-[rgba(255,247,0,0.5)] bg-[rgba(17,19,24,0.7)] text-(--neon-yellow) shadow-[0_0_12px_rgba(255,34,0,0.3)] backdrop-blur-[4px] transition-transform duration-200 hover:scale-105 ${open ? "rotate-45" : "hover:rotate-45"}`}
       >
         <svg
           width="18"
@@ -101,13 +101,14 @@ export const OptionsMenu = () => {
 
           {/* Language row — EN is a stub until real i18n lands */}
           <div role="group" aria-label={opts.language} className="flex flex-col gap-0.5">
-            <span className="font-[system-ui,sans-serif] text-[0.72rem] tracking-[0.1em] uppercase text-(--text-muted)">
+            <span className="font-[system-ui,sans-serif] text-[0.72rem] tracking-[0.1em] uppercase text-(--text-on-card-muted)">
               {opts.language}
             </span>
             <button
               type="button"
               role="menuitemradio"
               aria-checked={true}
+              onClick={() => play("select")}
               autoFocus
               className="flex items-center justify-between border-none bg-[rgba(255,247,0,0.08)] px-2 py-1.5 text-left font-[system-ui,sans-serif] text-[0.85rem] text-(--neon-yellow) cursor-pointer"
             >
@@ -119,7 +120,7 @@ export const OptionsMenu = () => {
               role="menuitemradio"
               aria-checked={false}
               disabled
-              className="flex items-center justify-between border-none bg-none px-2 py-1.5 text-left font-[system-ui,sans-serif] text-[0.85rem] text-(--text-muted) cursor-not-allowed"
+              className="flex items-center justify-between border-none bg-none px-2 py-1.5 text-left font-[system-ui,sans-serif] text-[0.85rem] text-(--text-on-card-muted) cursor-not-allowed"
             >
               {opts.en}
               <span className="border border-[rgba(255,34,0,0.5)] bg-[rgba(255,34,0,0.12)] px-1.5 py-0.5 text-[0.6rem] tracking-[0.1em] uppercase text-(--text-on-card)">
@@ -130,7 +131,7 @@ export const OptionsMenu = () => {
 
           {/* Sound row */}
           <div role="group" aria-label={opts.sound} className="flex flex-col gap-0.5 mt-1">
-            <span className="font-[system-ui,sans-serif] text-[0.72rem] tracking-[0.1em] uppercase text-(--text-muted)">
+            <span className="font-[system-ui,sans-serif] text-[0.72rem] tracking-[0.1em] uppercase text-(--text-on-card-muted)">
               {opts.sound}
             </span>
             <button
@@ -139,7 +140,7 @@ export const OptionsMenu = () => {
               aria-checked={sound}
               onClick={() => {
                 setSound(!sound);
-                if (!sound) play("select");
+                play(sound ? "back" : "select", true);
               }}
               className={clsx(
                 "flex items-center justify-between cursor-pointer border-none px-2 py-1.5 text-left font-[system-ui,sans-serif] text-[0.85rem]",
