@@ -3,43 +3,37 @@ import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/r
 import type { ReactNode } from "react";
 import appCss from "~/styles/app.css?url";
 
-import { Footer } from "~/components/Footer";
 import { useRevealOnScroll } from "~/hooks/useReveal";
+import { SettingsProvider } from "~/context/SettingsContext";
+import { OptionsMenu } from "~/components/OptionsMenu";
 import site from "@content/site.json";
 
 const RootComponent = () => {
   useRevealOnScroll();
 
   return (
-    <>
-      <header
-        className="fixed top-0 left-0 right-0 z-50 flex h-14 items-center gap-3 px-6"
-        style={{
-          background: "rgba(0, 0, 0, 0.75)",
-          backdropFilter: "blur(8px)",
-          borderBottom: "1px solid rgba(255,247,0,0.08)",
-        }}
+    <SettingsProvider>
+      {/* Fixed logo — home button on every game screen */}
+      <Link
+        to="/"
+        aria-label="Barber Room — domů"
+        className="fixed top-4 left-5 z-50 flex items-center gap-3"
       >
-        <Link to="/" aria-label="Barber Room — domů">
-          <img src="/images/logo-trans.png" alt="Barber Room" className="h-full w-auto" />
-        </Link>
-        <span
-          className="font-graffiti tracking-wider text-white"
-          style={{
-            fontSize: "clamp(0.8rem, 3vw, 1.2rem)",
-            letterSpacing: "0.12em",
-            lineHeight: 1,
-            animationDuration: "10s",
-          }}
-        >
-          BARBER ROOM PRAGUE
-        </span>
-      </header>
-      <main id="main-content" className="flex flex-1 flex-col pt-16" tabIndex={-1}>
+        <img
+          src="/images/logo-trans.png"
+          alt=""
+          aria-hidden="true"
+          className="h-10 w-auto transition-transform duration-200 hover:scale-105"
+        />
+      </Link>
+
+      {/* Options menu — gear, top-right on every game screen */}
+      <OptionsMenu />
+
+      <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
-      <Footer />
-    </>
+    </SettingsProvider>
   );
 };
 
@@ -91,10 +85,8 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
   notFoundComponent: () => (
     <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-      <h1 className="font-graffiti neon-text-dim" style={{ fontSize: "clamp(3rem, 10vw, 6rem)" }}>
-        404
-      </h1>
-      <p className="text-[--text-secondary]">Stránka nenalezena</p>
+      <h1 className="font-graffiti neon-text-dim text-[clamp(3rem,10vw,6rem)]">404</h1>
+      <p className="text-(--text-secondary)">Stránka nenalezena</p>
       <a href="/" className="btn-neon-metal">
         Domů
       </a>

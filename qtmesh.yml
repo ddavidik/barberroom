@@ -1,0 +1,39 @@
+version: 1
+scan:
+  exclude:
+    # Defaults you usually want to keep when you override exclude:
+    - "**/node_modules/**"
+    - "**/.git/**"
+    - "**/build/**"
+    - "**/Build/**"
+    - "ThirdParty/**"
+    - "temp/**"
+# Optional: start tightening checks one at a time (uncomment as needed).
+# rules:
+#   # Warn if the file name doesn't match a convention (also fixable with scan --fix).
+#   file_name_case: snake_case
+#
+#   # Warn when a referenced texture file is missing on disk.
+#   require_textures_exist: true
+#
+#   # Warn on placeholder material names (stricter pipeline).
+#   allow_missing_materials: false
+#
+#   # Only use these if EVERY file under scan must be rigged / animated:
+#   # require_skeleton: true
+#   # require_animations: true
+#
+#   # Phase 6 slice C4 — quality rules (all opt-in).
+#   max_texture_resolution: 2048           # px on longest edge
+#   require_uv_channels: 1                 # 0=off, 1=any UV, 2=lightmap
+#   detect_zero_weight_bones: true         # Mixamo-style unused bones (info)
+#   detect_overlapping_uvs_pct: 5.0        # warn at >= 5% UV0 overlap
+#   detect_non_manifold_edges_pct: 1.0     # warn at >= 1% non-manifold edges
+#
+#   # Animation simplification (fixable via --fix):
+#   redundant_keyframes_pct: 40
+#   # redundant_keyframes_translation_tol: 0.001
+#   # redundant_keyframes_rotation_deg_tol: 0.5
+#   # redundant_keyframes_scale_tol: 0.001
+report:
+  fail_on: error

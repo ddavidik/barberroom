@@ -23,6 +23,12 @@
       "heading": "CHOOSE YOUR BARBER",
       "bookCta": "Rezervovat"
     },
+    "flow": {
+      "start": {
+        "cta": "Rezervuj se",
+        "addressLine": "Vyšehradská 413/7, 128 00 Nové Město"
+      }
+    },
     "booking": {
       "barberSelect": {
         "heading": "CHOOSE YOUR BARBER"
@@ -30,10 +36,10 @@
       "serviceSelect": {
         "heading": "Vyber svoji úpravu",
         "confirmCta": "Rezervovat",
-        "backCta": "Zpátky na barbery"
+        "backCta": "Zpátky na barbery",
+        "loadingCta": "Pokračování na křesle..."
       },
       "freezerFallback": {
-        "message": "Freezer nemá Rezervace. Napiš mu na Instagram a domluvte si to.",
         "cta": "Napiš mi na Instagram"
       },
       "options": {

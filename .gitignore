@@ -11,3 +11,5 @@ dist
 src/routeTree.gen.ts
 .bun
 .env
+.hallmark
+.kilo
