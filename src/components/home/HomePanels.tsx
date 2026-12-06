@@ -84,11 +84,9 @@ export const GameMenu = ({ onBack }: { onBack: () => void }) => {
 const SettingsPanel = () => {
   const languageLabel = useId();
   const { sound, setSound } = useSettings();
-  const play = useSfx();
   const updateSound = (on: boolean) => {
     if (on === sound) return;
     setSound(on);
-    if (on) play("select", true);
   };
   return (
     <div className="arcade-settings">
@@ -128,49 +126,59 @@ export const InformationPanel = ({
 }: {
   panel: "about" | "location" | "settings";
   onBack: () => void;
-}) => (
-  <section className="arcade-panel" aria-label={copy[panel]}>
-    <h2>{copy[panel]}</h2>
-    {panel === "about" && (
-      <div className="information-card">
-        <div className="information-card-body">
-          <div className="arcade-prose">
-            {site.cs.about.paragraphs.map((paragraph, index) => (
-              <p key={paragraph}>
-                {index === 0 ? (
-                  <>
-                    <strong>
-                      <StoryIntro text={openingSentence} />
-                    </strong>
-                    {paragraph.slice(openingSentence.length)}
-                  </>
-                ) : (
-                  paragraph
-                )}
-              </p>
-            ))}
+}) => {
+  const play = useSfx();
+
+  return (
+    <section className="arcade-panel" aria-label={copy[panel]}>
+      <h2>{copy[panel]}</h2>
+      {panel === "about" && (
+        <div className="information-card">
+          <div className="information-card-body">
+            <div className="arcade-prose">
+              {site.cs.about.paragraphs.map((paragraph, index) => (
+                <p key={paragraph}>
+                  {index === 0 ? (
+                    <>
+                      <strong>
+                        <StoryIntro text={openingSentence} />
+                      </strong>
+                      {paragraph.slice(openingSentence.length)}
+                    </>
+                  ) : (
+                    paragraph
+                  )}
+                </p>
+              ))}
+            </div>
+            <Link className="btn-neon" to="/barbers" onClick={() => play("confirm")}>
+              {copy.reserve}
+            </Link>
           </div>
-          <Link className="btn-neon" to="/barbers">
-            {copy.reserve}
-          </Link>
         </div>
-      </div>
-    )}
-    {panel === "location" && (
-      <div className="information-card">
-        <div className="information-card-body">
-          <div className="arcade-prose">
-            <p>{site.cs.flow.start.addressLine}</p>
+      )}
+      {panel === "location" && (
+        <div className="information-card">
+          <div className="information-card-body">
+            <div className="arcade-prose">
+              <p>{site.cs.flow.start.addressLine}</p>
+            </div>
+            <a
+              className="btn-neon"
+              href={copy.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => play("confirm")}
+            >
+              {copy.directions} ↗<span className="sr-only"> — {site.cs.ui.newTab}</span>
+            </a>
           </div>
-          <a className="btn-neon" href={copy.mapUrl} target="_blank" rel="noopener noreferrer">
-            {copy.directions} ↗<span className="sr-only"> — {site.cs.ui.newTab}</span>
-          </a>
         </div>
-      </div>
-    )}
-    {panel === "settings" && <SettingsPanel />}
-    <button type="button" className="back-action arcade-back" onClick={onBack}>
-      <BackLabel>{copy.back}</BackLabel>
-    </button>
-  </section>
-);
+      )}
+      {panel === "settings" && <SettingsPanel />}
+      <button type="button" className="back-action arcade-back" onClick={onBack}>
+        <BackLabel>{copy.back}</BackLabel>
+      </button>
+    </section>
+  );
+};

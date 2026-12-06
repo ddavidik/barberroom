@@ -1,5 +1,31 @@
 import { test, expect } from "@playwright/test";
 
+// Valid silent audio keeps network and Web Audio behavior deterministic offline.
+const sprite = Buffer.alloc(44 + 8000 * 9 * 2);
+sprite.write("RIFF", 0);
+sprite.writeUInt32LE(sprite.length - 8, 4);
+sprite.write("WAVEfmt ", 8);
+sprite.writeUInt32LE(16, 16);
+sprite.writeUInt16LE(1, 20);
+sprite.writeUInt16LE(1, 22);
+sprite.writeUInt32LE(8000, 24);
+sprite.writeUInt32LE(16000, 28);
+sprite.writeUInt16LE(2, 32);
+sprite.writeUInt16LE(16, 34);
+sprite.write("data", 36);
+sprite.writeUInt32LE(sprite.length - 44, 40);
+const audioResponse = {
+  body: sprite,
+  contentType: "audio/wav",
+  headers: { "Access-Control-Allow-Origin": "*" },
+};
+
+test.beforeEach(async ({ page }) => {
+  await page.route("https://cdn.jsdelivr.net/npm/button-sounds@1.0.2/assets/*.mp3", (route) =>
+    route.fulfill(audioResponse),
+  );
+});
+
 test("games sleep while ready/paused and resume via countdown", async ({ page }) => {
   await page.addInitScript(() => {
     const request = window.requestAnimationFrame.bind(window);
@@ -110,14 +136,14 @@ test("late sound load cannot play after mute and failed loads retry", async ({ p
   });
   let release: (() => void) | undefined;
   let failures = 0;
-  await page.route("**/sfx/click3.ogg", async (route) => {
+  await page.route("**/guitar-toggle-on.mp3", async (route) => {
     failures++;
     if (failures === 1) {
       await new Promise<void>((resolve) => {
         release = resolve;
       });
       await route.abort();
-    } else await route.continue();
+    } else await route.fulfill(audioResponse);
   });
   await page.goto("/?screen=settings");
   await expect(page.locator("main[data-interactive=true]")).toBeVisible();
@@ -129,12 +155,12 @@ test("late sound load cannot play after mute and failed loads retry", async ({ p
   await page.waitForTimeout(300);
   expect(
     await page.evaluate(() => (window as unknown as { startedSounds: number }).startedSounds),
-  ).toBe(0);
+  ).toBe(1); // Only the deliberate guitar-off acknowledgement may play.
   await toggle.click();
   await expect.poll(() => failures).toBe(2);
   await expect
     .poll(() => page.evaluate(() => (window as unknown as { startedSounds: number }).startedSounds))
-    .toBeGreaterThan(0);
+    .toBe(2);
 });
 
 test("canvas failure leaves the menu and booking journey usable", async ({ page }) => {

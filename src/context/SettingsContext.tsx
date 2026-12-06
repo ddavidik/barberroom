@@ -7,6 +7,7 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
+import { disposeSfx, setSfxEnabled } from "~/audio/sfx";
 
 type Settings = {
   sound: boolean;
@@ -26,11 +27,14 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     try {
       const storedSound = localStorage.getItem(SOUND_KEY) === "on";
+      setSfxEnabled(storedSound);
       setSettings((s) => ({ ...s, sound: storedSound }));
     } catch {}
+    return disposeSfx;
   }, []);
 
   const setSound = useCallback((on: boolean) => {
+    setSfxEnabled(on, true);
     setSettings((s) => ({ ...s, sound: on }));
     if (typeof window !== "undefined") {
       try {

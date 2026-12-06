@@ -38,6 +38,9 @@
   width: min(100%, 720px);
   margin-block: auto;
 }
+.arcade-home:is([data-screen="about"], [data-screen="location"]) .arcade-controls {
+  margin-block: 0;
+}
 .arcade-start {
   text-align: center;
   display: grid;
@@ -168,19 +171,30 @@
   padding-inline: 0;
 }
 .information-card {
+  position: relative;
+  isolation: isolate;
   min-width: 0;
-  background: var(--surface-panel);
+}
+.information-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -16px;
+  background: var(--information-scrim);
+  filter: blur(24px);
+  pointer-events: none;
 }
 .information-card-body {
   display: grid;
   gap: 24px;
-  padding: 16px;
+  padding: 32px;
 }
 .arcade-prose {
   display: grid;
   gap: 12px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font: 400 16px/1.6 var(--font-body);
+  text-shadow: 0 1px 2px var(--control-shadow);
 }
 @media (min-width: 641px) {
   .arcade-home[data-screen="about"] .arcade-prose {
@@ -190,6 +204,12 @@
 .story-intro {
   font-family: var(--font-display);
   font-weight: 800;
+  font-size: 20px;
+}
+@media (min-width: 641px) {
+  .story-intro {
+    font-size: 24px;
+  }
 }
 .story-intro[data-typing="true"] .story-intro-character {
   animation: story-character 1ms steps(1, end) both;
@@ -274,7 +294,7 @@
     margin-block: 0;
   }
   .arcade-home[data-screen="menu"] .arcade-controls {
-    margin-block: 8px 24px;
+    margin-block: auto;
   }
   .arcade-menu {
     gap: 0;
@@ -308,6 +328,9 @@
   .arcade-panel .btn-neon {
     padding: 16px 22px;
     font-size: 13px;
+  }
+  .information-card-body {
+    padding: 24px;
   }
   .arcade-settings .arcade-setting-row {
     min-height: 56px;

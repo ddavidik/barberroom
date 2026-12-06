@@ -73,7 +73,11 @@ const StartPage = () => {
         {screen === "title" ? (
           <div className="arcade-start">
             <p className="arcade-tagline">{site.cs.hero.tagline}</p>
-            <Link className="arcade-option arcade-reserve" to="/barbers">
+            <Link
+              className="arcade-option arcade-reserve"
+              to="/barbers"
+              onClick={() => play("confirm")}
+            >
               <Razors />
               <span>{site.cs.flow.start.cta}</span>
             </Link>

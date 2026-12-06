@@ -30,7 +30,7 @@ export const SpaciousDetails = ({
         aria-describedby={preview && !expanded ? `${id}-preview` : undefined}
         onClick={() => {
           onChange(!expanded);
-          play(expanded ? "back" : "select");
+          play(expanded ? "toggleOff" : "toggleOn");
         }}
       >
         <span className="disclosure-heading">

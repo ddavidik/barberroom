@@ -8,7 +8,8 @@
 
 ## SFX
 
-- **Kenney "Interface Sounds"** — UI blips (`public/sfx/*.ogg`: click3, rollover4, confirm, glitch). License: CC0 (Creative Commons Zero). Source: https://kenney.nl/assets/interface-sounds
+- **Josh Comeau, button-sounds 1.0.2** — PS5 double, SD squelchy and guitar toggle on/off, loaded from jsDelivr. Copyright (c) 2026-present Josh Comeau. [Source](https://github.com/joshwcomeau/button-sounds), [MIT license](https://github.com/joshwcomeau/button-sounds/blob/main/LICENSE).
+- **Kenney "Interface Sounds"** — booking portal sound (`public/sfx/glitch.ogg`). License: CC0 (Creative Commons Zero). Source: https://kenney.nl/assets/interface-sounds
 
 ## 3D models
 

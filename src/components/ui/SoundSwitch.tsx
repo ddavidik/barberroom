@@ -1,12 +1,10 @@
 import site from "@content/site.json";
 import { useSettings } from "~/context/SettingsContext";
-import { useSfx } from "~/hooks/useSfx";
 
 const copy = site.cs.booking.options;
 
 export const SoundSwitch = ({ labelledBy }: { labelledBy?: string }) => {
   const { sound, setSound } = useSettings();
-  const play = useSfx();
   return (
     <button
       type="button"
@@ -15,10 +13,7 @@ export const SoundSwitch = ({ labelledBy }: { labelledBy?: string }) => {
       aria-labelledby={labelledBy}
       aria-label={labelledBy ? undefined : copy.sound}
       aria-checked={sound}
-      onClick={() => {
-        setSound(!sound);
-        if (!sound) play("select", true);
-      }}
+      onClick={() => setSound(!sound)}
     >
       <span className="arcade-sound-state" aria-hidden="true">
         {sound ? copy.on : copy.off}

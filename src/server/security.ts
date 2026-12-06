@@ -12,7 +12,7 @@ export const contentSecurityPolicy = (scriptSources: string[]) =>
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://cdn.jsdelivr.net/npm/button-sounds@1.0.2/assets/",
     "worker-src 'self'",
     "media-src 'self'",
     "object-src 'none'",
