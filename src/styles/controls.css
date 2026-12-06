@@ -1,0 +1,131 @@
+:is(.btn-neon, .skate-primary, .skate-jump) {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-height: 48px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--action);
+  color: var(--surface-panel);
+  font: 800 0.9rem/1.4 var(--font-display);
+  text-decoration: none;
+  cursor: pointer;
+}
+:is(.btn-neon, .skate-primary, .skate-jump):hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+:is(.btn-neon, .skate-primary, .skate-jump):active:not(:disabled) {
+  transform: translateY(1px);
+}
+.skate-primary {
+  width: 100%;
+}
+.skate-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-panel);
+  color: var(--text-primary);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+}
+.skate-secondary:hover:not(:disabled) {
+  border-color: var(--action);
+  color: var(--action);
+}
+.back-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: 800 0.875rem/1.5 var(--font-display);
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: 0 2px 3px var(--control-shadow);
+}
+.back-action svg {
+  flex-shrink: 0;
+  width: 16px;
+  transition: transform var(--motion-control) var(--ease-out);
+}
+.back-action:is(:hover, :focus-visible) {
+  color: var(--action);
+}
+.back-action:is(:hover, :focus-visible) svg {
+  transform: translateX(-3px);
+}
+:is(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.disclosure-toggle {
+  padding: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  text-align: left;
+}
+.disclosure-toggle:hover {
+  color: var(--action);
+}
+.disclosure-body[hidden] {
+  display: none;
+}
+.disclosure-body p {
+  margin-bottom: 12px;
+}
+.disclosure-body a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--action);
+}
+.glitch-overlay {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--surface-scene);
+  animation: portal-pass var(--glitch-ms) linear both;
+}
+.glitch-word {
+  color: var(--action);
+  font: 800 clamp(2rem, 8vw, 7rem) var(--font-display);
+  text-shadow: 3px 0 var(--neon-glow);
+}
+@keyframes portal-pass {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 0.9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glitch-overlay {
+    display: none;
+  }
+}

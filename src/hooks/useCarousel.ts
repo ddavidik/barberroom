@@ -1,69 +1,40 @@
-import { useState, useCallback, useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 
-export type Direction = "left" | "right" | null;
-
+export type CardPosition = "center" | "left" | "right" | "hidden";
+type Point = { x: number; y: number };
+const MIN_SWIPE_DISTANCE = 40;
 export const useCarousel = (count: number, initialIndex = 0) => {
-  const [activeIndex, setActiveIndex] = useState(initialIndex);
-  const [direction, setDirection] = useState<Direction>(null);
-  const dragStart = useRef<number | null>(null);
-
-  const mod = (n: number) => ((n % count) + count) % count;
-
-  const prev = useCallback(() => {
-    setDirection("left");
-    setActiveIndex((i) => mod(i - 1));
-  }, [count]);
-
-  const next = useCallback(() => {
-    setDirection("right");
-    setActiveIndex((i) => mod(i + 1));
-  }, [count]);
-
+  if (!Number.isInteger(count) || count < 1) throw new Error("Carousel requires at least one card");
+  const wrap = (index: number) => ((index % count) + count) % count;
+  const [activeIndex, setActiveIndex] = useState(() => wrap(initialIndex));
+  const dragStart = useRef<Point | null>(null);
   const goTo = useCallback(
-    (index: number) => {
-      const target = mod(index);
-      setDirection(target > activeIndex ? "right" : "left");
-      setActiveIndex(target);
-    },
-    [activeIndex, count],
+    (index: number) => setActiveIndex(((index % count) + count) % count),
+    [count],
   );
-
-  // Returns the visual position of a card: "center" | "left" | "right" | "hidden"
-  const getPosition = useCallback(
-    (cardIndex: number): "center" | "left" | "right" => {
-      const leftIndex = mod(activeIndex - 1);
-      if (cardIndex === activeIndex) return "center";
-      if (cardIndex === leftIndex) return "left";
-      return "right";
-    },
-    [activeIndex, count],
-  );
-
-  // Touch / drag handlers
-  const onDragStart = useCallback((clientX: number) => {
-    dragStart.current = clientX;
-  }, []);
-
-  const onDragEnd = useCallback(
-    (clientX: number) => {
-      if (dragStart.current === null) return;
-      const delta = dragStart.current - clientX;
-      dragStart.current = null;
-      if (Math.abs(delta) < 40) return;
-      if (delta > 0) next();
-      else prev();
-    },
-    [next, prev],
-  );
-
-  return {
-    activeIndex,
-    direction,
-    prev,
-    next,
-    goTo,
-    getPosition,
-    onDragStart,
-    onDragEnd,
+  const getPosition = (index: number): CardPosition =>
+    index === activeIndex
+      ? "center"
+      : index === wrap(activeIndex - 1)
+        ? "left"
+        : index === wrap(activeIndex + 1)
+          ? "right"
+          : "hidden";
+  const onDragStart = (point: Point) => {
+    dragStart.current = point;
   };
+  const onDragCancel = () => {
+    dragStart.current = null;
+  };
+  const onDragEnd = (point: Point) => {
+    const start = dragStart.current;
+    onDragCancel();
+    if (!start) return;
+    const horizontal = start.x - point.x;
+    const vertical = start.y - point.y;
+    if (Math.abs(horizontal) < MIN_SWIPE_DISTANCE || Math.abs(horizontal) <= Math.abs(vertical))
+      return;
+    setActiveIndex((index) => wrap(index + Math.sign(horizontal)));
+  };
+  return { activeIndex, goTo, getPosition, onDragStart, onDragEnd, onDragCancel };
 };

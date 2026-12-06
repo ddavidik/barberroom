@@ -20,7 +20,7 @@
       "@content/*": ["./content/*"],
       "*": ["./*"]
     },
-    "types": ["react", "react-dom"]
+    "types": ["react", "react-dom", "bun", "node"]
   },
-  "include": ["src", "content", "vite.config.ts"]
+  "include": ["src", "content", "vite.config.ts", "scripts", "tests", "playwright.config.ts"]
 }

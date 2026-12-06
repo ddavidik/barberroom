@@ -1,215 +1,121 @@
-import type { CSSProperties } from "react";
-
-export type Barber = {
-  id: string;
-  name: string;
-  motto: string;
-  skill: string;
-  about: string;
-  ig: string;
-  igUrl: string;
-  reservioUrl: string;
-  photo: string;
-  photoPosition: string;
-};
+import { useState, type MouseEvent } from "react";
+import { Link } from "@tanstack/react-router";
+import { useSfx } from "~/hooks/useSfx";
+import { SpaciousDetails } from "~/components/SpaciousDetails";
+import site from "@content/site.json";
+import { gameForBarber } from "~/domain/games";
+import { ArtworkImage } from "~/components/ui/ArtworkImage";
+import type { Barber } from "~/domain/barbers";
 
 type Props = {
+  biographyOpen: boolean;
+  onBiographyChange: (open: boolean) => void;
   barber: Barber;
-  position: "center" | "left" | "right";
-  onClick: () => void;
-  bookCta: string;
+  onBook: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
-const positionStyles: Record<string, CSSProperties> = {
-  center: {
-    transform: "translateX(0) rotateY(0deg) scale(1)",
-    opacity: 1,
-    filter: "blur(0px)",
-    zIndex: 10,
-    pointerEvents: "auto",
-  },
-  left: {
-    transform: "translateX(-68%) rotateY(35deg) scale(0.82)",
-    opacity: 0.52,
-    filter: "blur(1.5px)",
-    zIndex: 5,
-    pointerEvents: "auto",
-    cursor: "pointer",
-  },
-  right: {
-    transform: "translateX(68%) rotateY(-35deg) scale(0.82)",
-    opacity: 0.52,
-    filter: "blur(1.5px)",
-    zIndex: 5,
-    pointerEvents: "auto",
-    cursor: "pointer",
-  },
-};
-
-export const BarberCard = ({ barber, position, onClick, bookCta }: Props) => {
-  const isCenter = position === "center";
-
+export const BarberCard = ({ barber, onBook, biographyOpen, onBiographyChange }: Props) => {
+  const play = useSfx();
+  const game = gameForBarber(barber.id);
+  const [foregroundFailed, setForegroundFailed] = useState(false);
   return (
     <article
-      className="carousel-card w-full"
-      style={{
-        gridArea: "1 / 1",
-        maxWidth: "400px",
-        ...positionStyles[position],
-      }}
-      onClick={!isCenter ? onClick : undefined}
-      aria-label={isCenter ? barber.name : `Zobrazit ${barber.name}`}
-      role={!isCenter ? "button" : undefined}
-      tabIndex={!isCenter ? 0 : undefined}
-      onKeyDown={
-        !isCenter
-          ? (e) => {
-              if (e.key === "Enter" || e.key === " ") onClick();
-            }
-          : undefined
-      }
+      className="character-card"
+      data-selected="true"
+      data-barber={barber.id}
+      aria-labelledby={`barber-name-${barber.id}`}
     >
-      {/* Card shell */}
-      <div
-        className="relative overflow-hidden flex flex-col"
-        style={{
-          background: "var(--surface-card)",
-          border: "1px solid var(--surface-card-edge)",
-          borderTop: "2px solid rgba(255,247,0,0.15)",
-          boxShadow: isCenter
-            ? "0 8px 48px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,247,0,0.08)"
-            : "0 4px 20px rgba(0,0,0,0.4)",
-        }}
-      >
-        {/* Photo */}
-        <div className="relative overflow-hidden" style={{ height: "360px" }}>
-          <img
-            src={barber.photo}
-            alt={barber.name}
-            className="w-full h-full object-cover"
-            style={{ objectPosition: barber.photoPosition }}
-            loading="lazy"
+      <div className="character-portrait" role="img" aria-labelledby={`barber-name-${barber.id}`}>
+        <span className="layered-character" aria-hidden="true">
+          <ArtworkImage
+            className="layered-character-room"
+            asset="room"
+            sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 899px) 640px, 54vw"
+            alt=""
+            fetchPriority="high"
           />
-          {/* Bottom gradient for text legibility */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, transparent 35%, rgba(17,19,24,0.6) 70%, var(--surface-card) 100%)",
-            }}
-          />
-          {/* Name overlay at bottom of photo */}
-          <div className="absolute bottom-0 left-0 right-0 px-5 pb-3">
-            <h3
-              className="font-graffiti text-[--neon-yellow] leading-tight"
-              style={{
-                fontSize: "clamp(1.8rem, 4vw, 2.4rem)",
-                textShadow: isCenter
-                  ? "0 0 20px var(--neon-glow), 0 0 40px var(--neon-glow)"
-                  : "none",
-              }}
-            >
-              {barber.name}
-            </h3>
-          </div>
-        </div>
-
-        {/* Info block — only fully visible on center card */}
-        <div
-          className="px-5 pt-4 pb-6 flex flex-col gap-4"
-          style={{
-            transition: "opacity 0.4s ease",
-            opacity: isCenter ? 1 : 0,
-          }}
-        >
-          {/* Skill badge */}
-          <div className="flex items-center gap-2">
-            <span
-              className="inline-block px-2 py-0.5 text-xs font-bold uppercase tracking-widest"
-              style={{
-                background: "rgba(255,247,0,0.1)",
-                border: "1px solid rgba(255,247,0,0.3)",
-                color: "var(--accent-yellow)",
-                letterSpacing: "0.15em",
-              }}
-            >
-              {barber.skill}
+          <span className="character-ground" />
+          {foregroundFailed ? (
+            <ArtworkImage
+              className="character-photo-fallback"
+              asset={`${barber.id}-photo`}
+              sizes="(max-width: 640px) 160px, 260px"
+              style={{ objectPosition: barber.photoPosition }}
+              alt=""
+            />
+          ) : (
+            <span className="layered-character-motion">
+              <span className="layered-character-person">
+                <ArtworkImage
+                  asset={`${barber.id}-person`}
+                  sizes="(max-width: 640px) 220px, 440px"
+                  alt=""
+                  onError={() => setForegroundFailed(true)}
+                />
+              </span>
             </span>
-          </div>
-
-          {/* Motto */}
-          <p
-            className="italic leading-snug"
-            style={{
-              fontFamily: "system-ui, sans-serif",
-              fontSize: "0.95rem",
-              color: isCenter ? "#d4d0c4" : "var(--text-on-card-muted)",
-            }}
-          >
-            &ldquo;{barber.motto}&rdquo;
-          </p>
-
-          {/* About */}
-          <p
-            className="leading-relaxed"
-            style={{
-              fontFamily: "system-ui, sans-serif",
-              fontSize: "0.88rem",
-              color: isCenter ? "#f8f4ea" : "var(--text-on-card)",
-            }}
-          >
-            {barber.about}
-          </p>
-
-          {/* IG link */}
+          )}
+        </span>
+      </div>
+      <div className="character-info">
+        <div className="character-identity" aria-live="polite" aria-atomic="true">
+          <h2 className="character-name" id={`barber-name-${barber.id}`}>
+            {barber.name}
+          </h2>
+          <p className="character-skill">{barber.skill}</p>
+        </div>
+        <p className="character-motto">„{barber.motto}“</p>
+        <Link to="/book" search={{ barber: barber.id }} className="btn-neon" onClick={onBook}>
+          {site.cs.barbers.bookCta}
+        </Link>
+        <SpaciousDetails
+          className="character-bio"
+          label={barber.profileLabel}
+          preview={barber.aboutPreview}
+          expanded={biographyOpen}
+          onChange={onBiographyChange}
+        >
+          <p>{barber.about}</p>
           <a
+            className="character-instagram"
+            onClick={() => play("confirm")}
             href={barber.igUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 transition-colors duration-200"
-            style={{
-              fontFamily: "system-ui, sans-serif",
-              fontSize: "0.85rem",
-              color: isCenter ? "#d4d0c4" : "var(--text-on-card-muted)",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.color = "var(--accent-yellow)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.color = isCenter
-                ? "#d4d0c4"
-                : "var(--text-on-card-muted)";
-            }}
           >
-            {/* Instagram icon */}
             <svg
-              width="16"
-              height="16"
               viewBox="0 0 24 24"
+              width="18"
+              height="18"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
               aria-hidden="true"
             >
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <rect x="3" y="3" width="18" height="18" rx="5" />
               <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
             </svg>
             {barber.ig}
+            <span className="sr-only"> — {site.cs.ui.newTab}</span>
           </a>
-
-          {/* Booking CTA */}
-          <a
-            href={barber.reservioUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-neon mt-2 self-start"
+        </SpaciousDetails>
+        {game && (
+          <Link
+            className="character-play"
+            to={game.route}
+            search={{ from: "barbers" }}
+            onClick={() => play("confirm")}
           >
-            {bookCta}
-          </a>
-        </div>
+            <svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true">
+              <path
+                d="M4 1h16v2h2v10h-2v2h-4v-2H8v2H4v-2H2V3h2Zm2 4v2H4v2h2v2h2V9h2V7H8V5Zm10 1v2h2V6Zm3 3v2h2V9Z"
+                fill="currentColor"
+              />
+            </svg>
+            {game.play}
+          </Link>
+        )}
       </div>
     </article>
   );

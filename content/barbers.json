@@ -2,37 +2,152 @@
   {
     "id": "lukas",
     "name": "Lukáš",
+    "avatar": {
+      "style": "fade",
+      "color": "#8bc34a"
+    },
     "motto": "Tvoje máma ho má ráda.",
     "skill": "Vedoucí odboru pro čistý fade",
+    "profileLabel": "Poznej Lukáše",
+    "aboutPreview": "Lukáš je zkušený barber se smyslem pro precizní fade a klasické střihy.",
     "about": "Lukáš je zkušený barber se smyslem pro precizní fade a klasické střihy. Když zrovna není v Barber Roomu, nejspíš plaší tetřevy ve skotských horách. Od roku 2019 je údajně starostou malé vesnice v Polsku. Má taky zákaz vstupu do tří zoologických zahrad. Nikdo neví proč.",
     "ig": "@lukasstrestik_",
     "igUrl": "https://www.instagram.com/lukasstrestik_/",
-    "reservioUrl": "https://hoodbarber.reservio.com/",
+    "services": [
+      {
+        "id": "haircut",
+        "label": "Střih vlasů",
+        "reservioServiceId": "85a76200-a5ae-4954-8095-27ef87649b0b"
+      },
+      {
+        "id": "beard",
+        "label": "Úprava vousů",
+        "reservioServiceId": "22e0e310-28cb-403c-af40-5b1bc14928e5"
+      },
+      {
+        "id": "combo",
+        "label": "Vlasy + vousy",
+        "reservioServiceId": "bb3eef8c-f15e-4c14-a3d9-d263062fe9a9"
+      },
+      {
+        "id": "kids",
+        "label": "Dětský střih",
+        "reservioServiceId": "ee6399f7-9391-4744-b360-501011e0db48"
+      }
+    ],
     "photo": "/images/lukas.jpg",
-    "photoPosition": "center top"
+    "photoPosition": "center top",
+    "booking": {
+      "provider": "reservio",
+      "url": "https://hoodbarber.reservio.com/",
+      "resourceId": "5e5c3f08-1149-4740-8c80-5bbc60dd547b"
+    },
+    "artwork": {
+      "foreground": "/images/lukas-character.png",
+      "stage": "barberRoom"
+    }
   },
   {
     "id": "filas",
     "name": "Filas",
+    "avatar": {
+      "style": "fade",
+      "color": "#fff700",
+      "modelUrl": "/models/filas-v3.glb",
+      "animateSelection": false
+    },
     "motto": "Nejlepší poměr cena/noha.",
     "skill": "Mullet sommelier",
-    "about": "Filip je zakladatel a srdce Barber Roomu. Upravuje vlasy, vousy, zvířata v okolí, občas i architekturu a ega ostatních barberů. Říká se, že jednou ostříhal ovci tak dobře, že si pak sama rezervovala další termín. Umí dát kickflip, ale jen když se nikdo nedívá. Vedle barber shopu nabízí i certifikované masáže hráze. Certifikát si vytiskl sám. Má víc historek než vlasů na podlaze po sobotní šichtě, tak se s ním rozhodně nudit nebudeš.",
+    "profileLabel": "Poznej Filase",
+    "aboutPreview": "Filip je zakladatel a srdce Barber Roomu.",
+    "about": "Filip je zakladatel a srdce Barber Roomu. Upravuje vlasy, vousy, zvířata v okolí, občas i architekturu a ega ostatních barberů. Říká se, že jednou ostříhal ovci tak dobře, že si pak sama rezervovala další termín. Umí dát kickflip, ale jen když se nikdo nedívá. Má víc historek než vlasů na podlaze po sobotní šichtě, tak se s ním rozhodně nudit nebudeš.",
     "ig": "@filasmoree",
     "igUrl": "https://www.instagram.com/filasmoree/",
-    "reservioUrl": "https://www.reservio.cz/b/filipbarber",
+    "services": [
+      {
+        "id": "haircut",
+        "label": "Střih vlasů",
+        "reservioServiceId": "ad2cde0e-38b1-44b9-bd97-191c651b9bfd"
+      },
+      {
+        "id": "beard",
+        "label": "Úprava vousů",
+        "reservioServiceId": "ae8a8562-e8a9-4f5e-848f-f293fa2e6c81"
+      },
+      {
+        "id": "haircut&beard",
+        "label": "Vlasy + vousy",
+        "reservioServiceId": "9147de24-bf98-4b78-bfb4-4452785d229c"
+      },
+      {
+        "id": "kids",
+        "label": "Dětský střih do 10 let",
+        "reservioServiceId": "c7713bf5-a93c-4cba-a4a3-074a4793388d"
+      },
+      {
+        "id": "beard&color",
+        "label": "Vousy + barva",
+        "reservioServiceId": "e58a58ba-bad8-412a-ad3a-d378b3f0d5ec"
+      },
+      {
+        "id": "haircut&beard&color",
+        "label": "Vlasy + vousy + barva",
+        "reservioServiceId": "0e76bc90-76df-4897-b8d6-3553ac609315"
+      }
+    ],
     "photo": "/images/filas.jpg",
-    "photoPosition": "center top"
+    "photoPosition": "center top",
+    "booking": {
+      "provider": "reservio",
+      "url": "https://www.reservio.cz/b/filipbarber",
+      "resourceId": ""
+    },
+    "artwork": {
+      "foreground": "/images/filas-sprite.png",
+      "mask": "/images/filas-silhouette.svg",
+      "stage": "barberRoom"
+    }
   },
   {
     "id": "freezer",
     "name": "Freezer",
+    "avatar": {
+      "style": "beanie",
+      "color": "#62d0ff"
+    },
     "motto": "Střihy stejně cold jako jeho beaty.",
     "skill": "Beard DJ & fade producer",
+    "profileLabel": "Poznej Freezera",
+    "aboutPreview": "Freezer žije v jeskyni s překvapivě kvalitním internetem.",
     "about": "Freezer žije v jeskyni s překvapivě kvalitním internetem a občas i vyleze na denní světlo, aby někomu udělal perfektní střih. Každé ráno nakrmí dva havrany svými beaty a pořád opakuje, že zima je jen mindset. Když přijde do barber shopu, nemusíme zapínat klimatizaci.",
     "ig": "@freezerbeats808",
     "igUrl": "https://www.instagram.com/m/freezerbeats808/",
-    "reservioUrl": "https://www.reservio.com/",
+    "services": [
+      {
+        "id": "haircut",
+        "label": "Střih vlasů",
+        "reservioServiceId": ""
+      },
+      {
+        "id": "beard",
+        "label": "Úprava vousů",
+        "reservioServiceId": ""
+      },
+      {
+        "id": "combo",
+        "label": "Vlasy + vousy",
+        "reservioServiceId": ""
+      }
+    ],
     "photo": "/images/freezer.jpg",
-    "photoPosition": "center center"
+    "photoPosition": "center center",
+    "booking": {
+      "provider": "instagram",
+      "url": "https://www.instagram.com/m/freezerbeats808/"
+    },
+    "artwork": {
+      "foreground": "/images/freezer-character.png",
+      "stage": "barberRoom"
+    }
   }
 ]

@@ -3,36 +3,55 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev --port 3000",
-    "build": "vite build",
+    "dev": "vite dev --port 3001",
+    "build": "bun run validate:content && bun run assets:build && vite build && bun scripts/prepare-delivery.ts",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "postinstall": "bunx simple-git-hooks"
+    "postinstall": "bunx simple-git-hooks",
+    "test": "bun test tests/*.test.ts",
+    "test:browser": "bunx playwright test",
+    "validate:content": "bun scripts/validate-content.ts",
+    "assets:build": "bun scripts/optimize-artwork.ts && bun scripts/prepare-fonts.ts",
+    "preview:netlify": "bun scripts/preview-netlify.ts",
+    "check:netlify": "node scripts/check-netlify.ts",
+    "audit:lighthouse": "bun scripts/lighthouse.ts && bun scripts/check-lighthouse.ts",
+    "check:dependencies": "bun scripts/check-dependencies.ts"
   },
   "dependencies": {
-    "@tanstack/react-router": "^1.95",
-    "@tanstack/react-start": "^1.95",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.1",
+    "@tanstack/react-router": "^1.170.41",
+    "@tanstack/react-start": "^1.168.60",
     "clsx": "^2.1.1",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "three": "^0.185.1"
   },
   "devDependencies": {
-    "@netlify/vite-plugin-tanstack-start": "^1.3.15",
-    "@tailwindcss/vite": "^4.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^6.0.2",
+    "@netlify/vite-plugin-tanstack-start": "^1.3.19",
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/bun": "^1.4.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.185.4",
+    "@vitejs/plugin-react": "^6.1.1",
     "nano-staged": "^1.0.2",
     "oxfmt": "^0.51.0",
-    "oxlint": "^1.66.0",
-    "simple-git-hooks": "^2.13.1",
-    "tailwindcss": "^4.0.0",
-    "typescript": "^5.7.2",
-    "vite": "^8.0.14"
+    "oxlint": "^1.86.0",
+    "sharp": "0.35.5",
+    "simple-git-hooks": "^2.14.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.2"
+  },
+  "overrides": {
+    "sharp": "0.35.5"
   },
   "simple-git-hooks": {
     "pre-commit": "bunx nano-staged && bun run typecheck"
@@ -46,7 +65,13 @@
       "bun run fmt"
     ]
   },
+  "engines": {
+    "bun": "1.3.4",
+    "node": ">=24"
+  },
+  "packageManager": "bun@1.3.4",
   "trustedDependencies": [
-    "@parcel/watcher"
+    "@parcel/watcher",
+    "esbuild"
   ]
 }
