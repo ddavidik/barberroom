@@ -1,0 +1,9 @@
+{
+  "expires": "2026-11-03",
+  "owner": "Repository maintainer",
+  "advisories": {
+    "braces": ["https://github.com/advisories/GHSA-vfj7-8cjw-p6xm"],
+    "node-forge": ["https://github.com/advisories/GHSA-86w9-cpqp-85rv"]
+  },
+  "reason": "Latest registry releases remain affected. Build-time globbing and local development TLS only; no untrusted patterns/TLS or browser/runtime imports. See docs/dependency-remediation.md. Recheck patched parent releases before expiry."
+}

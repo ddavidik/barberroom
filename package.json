@@ -13,8 +13,13 @@
     "fmt:check": "oxfmt --check",
     "postinstall": "bunx simple-git-hooks",
     "test": "bun test tests/*.test.ts",
+    "test:browser": "bunx playwright test",
     "validate:content": "bun scripts/validate-content.ts",
-    "assets:build": "bun scripts/optimize-artwork.ts && bun scripts/prepare-fonts.ts"
+    "assets:build": "bun scripts/optimize-artwork.ts && bun scripts/prepare-fonts.ts",
+    "preview:netlify": "bun scripts/preview-netlify.ts",
+    "check:netlify": "node scripts/check-netlify.ts",
+    "audit:lighthouse": "bun scripts/lighthouse.ts && bun scripts/check-lighthouse.ts",
+    "check:dependencies": "bun scripts/check-dependencies.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
