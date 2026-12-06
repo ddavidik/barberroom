@@ -1,4 +1,4 @@
-# Barber Room — character-select booking
+# Barber Room Prague — character-select booking
 
 Status: original booking redesign implemented; immersive title/menu direction approved, pending implementation, 2026-09-11.
 
