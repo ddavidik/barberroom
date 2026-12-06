@@ -1,0 +1,9 @@
+{
+  "ignorePatterns": [
+    "src/generated/**",
+    "src/styles/fonts.css",
+    "src/styles/heading-font.css",
+    "src/routeTree.gen.ts",
+    "public/images/*.svg"
+  ]
+}

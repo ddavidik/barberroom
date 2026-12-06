@@ -6,9 +6,14 @@ import netlify from "@netlify/vite-plugin-tanstack-start";
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
-  server: { port: 3000 },
+  server: { port: 3001 },
   plugins: [
-    netlify(),
+    netlify({
+      dev: {
+        // No Edge Functions to emulate; avoid the Deno runtime dependency in dev.
+        edgeFunctions: { enabled: false },
+      },
+    }),
     tailwindcss(),
     tanstackStart({
       prerender: {

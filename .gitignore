@@ -13,3 +13,5 @@ src/routeTree.gen.ts
 .env
 .hallmark
 .kilo
+test-results
+playwright-report
