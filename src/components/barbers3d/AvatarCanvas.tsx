@@ -1,6 +1,6 @@
 import { Canvas } from "@react-three/fiber";
 import { ModelAvatar, ProceduralAvatar } from "~/components/barbers3d/BarberAvatar";
-import type { BarberAvatarConfig } from "~/components/BarberCard";
+import type { BarberAvatarConfig } from "~/domain/barbers";
 
 type Props = {
   config: BarberAvatarConfig;

@@ -10,7 +10,6 @@ import {
 
 type Settings = {
   sound: boolean;
-  /** Only "cs" is functional — EN is a Phase-MVP+ stub */
   lang: "cs";
 };
 
@@ -26,10 +25,9 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
   const [settings, setSettings] = useState<Settings>({ sound: false, lang: "cs" });
   useEffect(() => {
     try {
-      setSettings((s) => ({ ...s, sound: localStorage.getItem(SOUND_KEY) === "on" }));
-    } catch {
-      /* Storage may be unavailable; keep the quiet default. */
-    }
+      const storedSound = localStorage.getItem(SOUND_KEY) === "on";
+      setSettings((s) => ({ ...s, sound: storedSound }));
+    } catch {}
   }, []);
 
   const setSound = useCallback((on: boolean) => {
@@ -37,9 +35,7 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     if (typeof window !== "undefined") {
       try {
         localStorage.setItem(SOUND_KEY, on ? "on" : "off");
-      } catch {
-        /* The in-memory preference remains usable. */
-      }
+      } catch {}
     }
   }, []);
 

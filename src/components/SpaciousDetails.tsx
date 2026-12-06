@@ -1,36 +1,24 @@
-import { Children, isValidElement, useEffect, useId, useState, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { useSfx } from "~/hooks/useSfx";
 
 type Props = {
-  className: string;
+  className?: string;
+  label: string;
+  preview?: string;
+  expanded: boolean;
+  onChange: (expanded: boolean) => void;
   children: ReactNode;
-  active?: boolean;
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
 };
-
-/** User choice overrides the viewport default, including when changing characters. */
 export const SpaciousDetails = ({
-  className,
+  className = "",
+  label,
+  preview,
+  expanded,
+  onChange,
   children,
-  active = true,
-  open,
-  onOpenChange,
 }: Props) => {
-  const [roomy, setRoomy] = useState(false);
-  const [choice, setChoice] = useState<boolean>();
   const id = useId();
   const play = useSfx();
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 1100px) and (min-height: 900px)");
-    const update = () => setRoomy(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-  const expanded = active && (open ?? choice ?? roomy);
-  const [heading, ...body] = Children.toArray(children);
-  const label = isValidElement<{ children: ReactNode }>(heading) ? heading.props.children : heading;
   return (
     <div className={`${className} disclosure`} data-open={expanded}>
       <button
@@ -38,17 +26,28 @@ export const SpaciousDetails = ({
         type="button"
         aria-expanded={expanded}
         aria-controls={id}
+        aria-labelledby={`${id}-label`}
+        aria-describedby={preview && !expanded ? `${id}-preview` : undefined}
         onClick={() => {
-          const next = !expanded;
-          setChoice(next);
-          onOpenChange?.(next);
-          play(next ? "select" : "back");
+          onChange(!expanded);
+          play(expanded ? "back" : "select");
         }}
       >
-        <span aria-hidden="true">{expanded ? "▾" : "▸"}</span> {label}
+        <span className="disclosure-heading">
+          <span id={`${id}-label`}>{label}</span>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M1 7h14v2H1Z" fill="currentColor" />
+            {!expanded && <path d="M7 1h2v14H7Z" fill="currentColor" />}
+          </svg>
+        </span>
+        {preview && !expanded && (
+          <span className="disclosure-preview" id={`${id}-preview`}>
+            {preview}
+          </span>
+        )}
       </button>
-      <div className="disclosure-body" id={id} inert={!expanded} aria-hidden={!expanded}>
-        <div>{body}</div>
+      <div className="disclosure-body" id={id} hidden={!expanded} inert={!expanded}>
+        <div>{children}</div>
       </div>
     </div>
   );

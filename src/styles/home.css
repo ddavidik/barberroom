@@ -1,0 +1,320 @@
+.arcade-home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px 32px 24px;
+  gap: 32px;
+  min-height: 100svh;
+}
+.arcade-brand {
+  text-align: center;
+}
+.arcade-brand > p {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  margin-bottom: 16px;
+}
+.arcade-brand h1 {
+  font: 200 clamp(3.8rem, 8vw, 7rem)/0.92 var(--font-logo);
+  letter-spacing: 0.04em;
+  color: var(--tube-core);
+  text-shadow:
+    0 0 2px var(--tube-core),
+    0 0 7px var(--action),
+    0 0 18px var(--neon-glow),
+    0 0 42px var(--neon-glow);
+}
+.arcade-brand h1 span {
+  display: block;
+}
+.arcade-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 20%, #0006);
+}
+.arcade-controls {
+  width: min(100%, 720px);
+  margin-block: auto;
+}
+.arcade-start {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.arcade-start .arcade-tagline {
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+}
+.arcade-start .arcade-reserve {
+  color: var(--action);
+  text-shadow: 0 3px 2px var(--control-shadow);
+}
+.arcade-reserve .menu-razor {
+  opacity: 1;
+}
+.arcade-start .arcade-enter {
+  min-height: 56px;
+  color: var(--text-secondary);
+  font-size: clamp(1.1rem, 2.65vw, 2rem);
+}
+.arcade-start .menu-razor {
+  transition:
+    opacity var(--motion-control) var(--ease-out),
+    translate var(--motion-control) var(--ease-out);
+}
+.arcade-enter .menu-razor-left {
+  translate: -8px 0;
+}
+.arcade-enter .menu-razor-right {
+  translate: 8px 0;
+}
+.arcade-enter:is(:hover, :focus-visible) .menu-razor {
+  translate: 0 0;
+}
+.arcade-start:has(.arcade-enter:is(:hover, :focus-visible)) .arcade-reserve .menu-razor {
+  opacity: 0;
+}
+.arcade-tagline {
+  font: 800 12px/1.6 var(--font-display);
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+.arcade-menu {
+  display: grid;
+  gap: 4px;
+  padding: 8px 0;
+}
+.arcade-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 66px;
+  margin-inline: auto;
+  padding: 10px 80px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: 800 clamp(1.3rem, 3.2vw, 2.4rem)/1.2 var(--font-display);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+.arcade-option:is(:hover, :focus-visible) {
+  color: var(--action);
+  text-shadow: 0 0 22px #fff70044;
+}
+.arcade-option small {
+  display: block;
+  margin-top: 6px;
+  font: 400 14px var(--font-body);
+  color: var(--text-secondary);
+  text-transform: none;
+}
+.menu-razor {
+  position: absolute;
+  width: 60px;
+  height: 44px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+.menu-razor-left {
+  left: 0;
+}
+.menu-razor-right {
+  right: 0;
+  transform: scaleX(-1);
+}
+.arcade-option:is(:hover, :focus-visible) .menu-razor {
+  opacity: 1;
+}
+.arcade-panel {
+  max-width: 560px;
+  margin: auto;
+  padding: 16px 24px 8px;
+  display: grid;
+  gap: 32px;
+}
+.arcade-panel h2,
+.arcade-game-menu h2 {
+  color: var(--action);
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  text-shadow: 0 2px 3px var(--control-shadow);
+}
+.arcade-game-menu h2 {
+  margin-bottom: 24px;
+}
+.arcade-panel .btn-neon {
+  justify-self: start;
+  gap: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  text-shadow: none;
+}
+.arcade-home:is([data-screen="about"], [data-screen="location"]) .btn-neon {
+  justify-self: center;
+}
+.arcade-home:is([data-screen="about"], [data-screen="location"]) .arcade-panel {
+  width: 100%;
+  padding-inline: 0;
+}
+.information-card {
+  min-width: 0;
+  background: var(--surface-panel);
+}
+.information-card-body {
+  display: grid;
+  gap: 24px;
+  padding: 16px;
+}
+.arcade-prose {
+  display: grid;
+  gap: 12px;
+  color: var(--text-secondary);
+  font: 400 16px/1.6 var(--font-body);
+}
+@media (min-width: 641px) {
+  .arcade-home[data-screen="about"] .arcade-prose {
+    font-size: 18px;
+  }
+}
+.story-intro {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.story-intro[data-typing="true"] .story-intro-character {
+  animation: story-character 1ms steps(1, end) both;
+}
+@keyframes story-character {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-intro[data-typing="true"] .story-intro-character {
+    animation: none;
+  }
+}
+.arcade-back {
+  justify-self: center;
+  margin-top: 16px;
+}
+.arcade-settings {
+  display: grid;
+  gap: 4px;
+}
+.arcade-settings .arcade-setting-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 64px;
+  gap: 24px;
+  color: var(--text-secondary);
+  font: 800 clamp(1rem, 3vw, 1.75rem)/1.2 var(--font-display);
+  text-transform: uppercase;
+  text-align: left;
+}
+.arcade-settings .arcade-option {
+  color: var(--text-primary);
+}
+.arcade-settings .arcade-option:is(:hover, :focus-visible) {
+  color: var(--action);
+}
+.arcade-setting-value {
+  justify-self: end;
+  text-align: right;
+}
+.arcade-language-unavailable {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font: 400 14px/1.4 var(--font-body);
+  text-transform: none;
+  white-space: nowrap;
+}
+.arcade-footer {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .arcade-home {
+    padding: 96px 20px 24px;
+    gap: 24px;
+  }
+  .arcade-brand h1 {
+    font-size: clamp(3.8rem, 17vw, 5.5rem);
+  }
+  .arcade-brand > p {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+  .arcade-option {
+    padding: 8px 42px;
+    min-height: 48px;
+    font-size: clamp(1rem, 4.7vw, 1.5rem);
+  }
+  .arcade-controls {
+    margin-block: 0;
+  }
+  .arcade-home[data-screen="menu"] .arcade-controls {
+    margin-block: 8px 24px;
+  }
+  .arcade-menu {
+    gap: 0;
+    padding-block: 0;
+  }
+  .arcade-start {
+    gap: 8px;
+  }
+  .arcade-start .arcade-option {
+    padding-inline: 36px;
+  }
+  .arcade-start .arcade-tagline {
+    font-size: 10px;
+  }
+  .arcade-start .arcade-enter {
+    min-height: 44px;
+    padding-inline: 44px;
+    font-size: clamp(0.85rem, 4vw, 1.25rem);
+  }
+  .menu-razor {
+    width: 43px;
+    height: 38px;
+  }
+  .arcade-panel {
+    padding: 8px 4px;
+    gap: 24px;
+  }
+  .arcade-home:is([data-screen="about"], [data-screen="location"]) .arcade-panel {
+    padding-block: 16px;
+  }
+  .arcade-panel .btn-neon {
+    padding: 16px 22px;
+    font-size: 13px;
+  }
+  .arcade-settings .arcade-setting-row {
+    min-height: 56px;
+    padding-inline: 43px;
+    gap: 12px;
+  }
+  .arcade-back {
+    margin-top: 8px;
+  }
+}

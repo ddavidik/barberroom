@@ -1,29 +1,40 @@
 /// <reference types="vite/client" />
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { ArtworkImage } from "~/components/ui/ArtworkImage";
 import appCss from "~/styles/app.css?url";
 
-import { useRevealOnScroll } from "~/hooks/useReveal";
+import { Scene } from "~/components/ui/Scene";
 import { SettingsProvider } from "~/context/SettingsContext";
-import { OptionsMenu } from "~/components/OptionsMenu";
 import { useSfx } from "~/hooks/useSfx";
+import { mainMenuDestination } from "~/domain/navigation";
+import { getCspNonce } from "~/domain/csp";
 import site from "@content/site.json";
 
 const RootComponent = () => {
-  useRevealOnScroll();
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => {
+    setInteractive(true);
+    let fontFrame: number | undefined;
+    const paintFrame = requestAnimationFrame(() => {
+      fontFrame = requestAnimationFrame(() => {
+        void import("~/styles/heading-font.css").catch(() => undefined);
+      });
+    });
+    return () => {
+      cancelAnimationFrame(paintFrame);
+      if (fontFrame !== undefined) cancelAnimationFrame(fontFrame);
+    };
+  }, []);
 
   return (
     <SettingsProvider>
       <a className="skip-link" href="#main-content">
         {site.cs.ui.skip}
       </a>
-      {/* Fixed logo — home button on every game screen */}
       <HomeLink />
 
-      {/* Options menu — gear, top-right on every game screen */}
-      <OptionsMenu />
-
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1} data-interactive={interactive}>
         <Outlet />
       </main>
     </SettingsProvider>
@@ -33,8 +44,18 @@ const RootComponent = () => {
 const HomeLink = () => {
   const play = useSfx();
   return (
-    <Link to="/" aria-label={site.cs.ui.home} className="home-link" onClick={() => play("back")}>
-      <img src="/images/logo-trans.png" alt="" className="h-10 w-auto" />
+    <Link
+      {...mainMenuDestination}
+      aria-label={site.cs.ui.home}
+      className="home-link"
+      onClick={() => play("back")}
+    >
+      <ArtworkImage
+        asset="logo"
+        sizes="(max-width: 640px) 80px, 96px"
+        className="brand-symbol"
+        alt=""
+      />
     </Link>
   );
 };
@@ -55,44 +76,19 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
+      { property: "csp-nonce", content: getCspNonce() },
       {
         name: "viewport",
         content: "width=device-width, initial-scale=1, viewport-fit=cover",
       },
-      { name: "theme-color", content: "#808080" },
-      { title: site.seo.defaultTitle },
-      {
-        name: "description",
-        content: site.seo.defaultDescription,
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: site.seo.siteName },
-      { property: "og:title", content: site.seo.defaultTitle },
-      { property: "og:description", content: site.seo.defaultDescription },
-      { property: "og:url", content: site.seo.siteUrl },
+      { name: "theme-color", content: "#1c1d1e" },
       { property: "og:image", content: `${site.seo.siteUrl}${site.seo.ogImage}` },
       { property: "og:image:width", content: String(site.seo.ogImageWidth) },
       { property: "og:image:height", content: String(site.seo.ogImageHeight) },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: site.seo.defaultTitle },
-      { name: "twitter:description", content: site.seo.defaultDescription },
       { name: "twitter:image", content: `${site.seo.siteUrl}${site.seo.ogImage}` },
     ],
     links: [
-      {
-        rel: "preload",
-        href: "/fonts/ChakraPetch-Bold.ttf",
-        as: "font",
-        type: "font/ttf",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "preload",
-        href: "/fonts/Nunito-ExtraLight.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/images/logo-trans.png", type: "image/png" },
     ],
@@ -100,12 +96,18 @@ export const Route = createRootRoute({
   component: RootComponent,
   shellComponent: RootDocument,
   notFoundComponent: () => (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-      <h1 className="font-graffiti neon-text-dim text-[clamp(3rem,10vw,6rem)]">404</h1>
-      <p className="text-(--text-secondary)">{site.cs.ui.notFound}</p>
-      <a href="/" className="btn-neon-metal">
-        {site.cs.ui.homeCta}
-      </a>
-    </div>
+    <>
+      <title>{site.seo.pages.notFound.title}</title>
+      <meta name="robots" content="noindex, follow" />
+      <Scene>
+        <div className="not-found">
+          <h1>404</h1>
+          <p>{site.cs.ui.notFound}</p>
+          <Link {...mainMenuDestination} className="btn-neon">
+            {site.cs.ui.homeCta}
+          </Link>
+        </div>
+      </Scene>
+    </>
   ),
 });

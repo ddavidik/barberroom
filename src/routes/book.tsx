@@ -1,12 +1,11 @@
-import { useCallback } from "react";
-import { createFileRoute, Navigate, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { Scene } from "~/components/ui/Scene";
+import { ArtworkImage } from "~/components/ui/ArtworkImage";
 import { BookingProgress } from "~/components/BookingProgress";
 import { ServiceSelect } from "~/components/ServiceSelect";
-import barbersData from "@content/barbers.json";
-import type { Barber } from "~/components/BarberCard";
+import { findBarber } from "~/domain/barbers";
+import { pageHead } from "~/domain/seo";
 import site from "@content/site.json";
-
-const barbers = barbersData as Barber[];
 
 type BookSearch = {
   barber?: string;
@@ -17,44 +16,39 @@ const validateSearch = (search: Record<string, unknown>): BookSearch => ({
 });
 
 const BookPage = () => {
-  const { barber: barberId } = Route.useSearch();
-  const navigate = useNavigate();
-
-  const activeBarber = barbers.find((b) => b.id === barberId);
-  const backToBarbers = useCallback(
-    () => navigate({ to: "/barbers", search: { barber: barberId } }),
-    [navigate, barberId],
-  );
-
-  // Unknown/missing barber — straight back to character select
-  if (!activeBarber) return <Navigate to="/barbers" replace />;
-
+  const { barber: activeBarber } = Route.useRouteContext();
   return (
-    <section className="game-screen booking-screen">
-      <BookingProgress step={1} barber={barberId} />
-      <div className="booking-layout">
-        <aside className="booking-identity">
-          <img
-            src={activeBarber.photo}
-            alt=""
-            style={{ objectPosition: activeBarber.photoPosition }}
-          />
-          <div>
-            <p className="kicker-yellow">{site.cs.ui.selected}</p>
-            <h2>{activeBarber.name}</h2>
-            <p>{activeBarber.skill}</p>
-          </div>
-        </aside>
-        <ServiceSelect barber={activeBarber} onBack={backToBarbers} />
-      </div>
-    </section>
+    <Scene className="booking-world">
+      <section className="game-screen booking-screen">
+        <BookingProgress step={1} barber={activeBarber.id} />
+        <div className="booking-layout">
+          <aside className="booking-identity">
+            <ArtworkImage
+              asset={`${activeBarber.id}-photo`}
+              sizes="(max-width: 640px) 76px, 480px"
+              alt=""
+              style={{ objectPosition: activeBarber.photoPosition }}
+            />
+            <div>
+              <p className="kicker-yellow">{site.cs.ui.selected}</p>
+              <h2>{activeBarber.name}</h2>
+              <p>{activeBarber.skill}</p>
+            </div>
+          </aside>
+          <ServiceSelect barber={activeBarber} />
+        </div>
+      </section>
+    </Scene>
   );
 };
 
 export const Route = createFileRoute("/book")({
-  head: () => ({
-    meta: [{ title: `${site.cs.booking.serviceSelect.heading} — ${site.seo.siteName}` }],
-  }),
+  head: () => pageHead("booking"),
   validateSearch,
+  beforeLoad: ({ search }) => {
+    const barber = findBarber(search.barber);
+    if (!barber) throw redirect({ to: "/barbers", replace: true });
+    return { barber };
+  },
   component: BookPage,
 });

@@ -18,10 +18,15 @@ export default defineConfig({
     tanstackStart({
       prerender: {
         enabled: true,
+        filter: ({ path }) => {
+          const url = new URL(path, "http://localhost");
+
+          return url.pathname !== "/book" && !url.search;
+        },
         crawlLinks: true,
         autoSubfolderIndex: true,
         autoStaticPathsDiscovery: true,
-        failOnError: false,
+        failOnError: true,
         onSuccess: ({ page }) => {
           console.log(`Rendered ${page.path}!`);
         },

@@ -8,11 +8,11 @@
     },
     "motto": "Tvoje máma ho má ráda.",
     "skill": "Vedoucí odboru pro čistý fade",
+    "profileLabel": "Poznej Lukáše",
+    "aboutPreview": "Lukáš je zkušený barber se smyslem pro precizní fade a klasické střihy.",
     "about": "Lukáš je zkušený barber se smyslem pro precizní fade a klasické střihy. Když zrovna není v Barber Roomu, nejspíš plaší tetřevy ve skotských horách. Od roku 2019 je údajně starostou malé vesnice v Polsku. Má taky zákaz vstupu do tří zoologických zahrad. Nikdo neví proč.",
     "ig": "@lukasstrestik_",
     "igUrl": "https://www.instagram.com/lukasstrestik_/",
-    "reservioUrl": "https://hoodbarber.reservio.com/",
-    "reservioResourceId": "5e5c3f08-1149-4740-8c80-5bbc60dd547b",
     "services": [
       {
         "id": "haircut",
@@ -36,7 +36,16 @@
       }
     ],
     "photo": "/images/lukas.jpg",
-    "photoPosition": "center top"
+    "photoPosition": "center top",
+    "booking": {
+      "provider": "reservio",
+      "url": "https://hoodbarber.reservio.com/",
+      "resourceId": "5e5c3f08-1149-4740-8c80-5bbc60dd547b"
+    },
+    "artwork": {
+      "foreground": "/images/lukas-character.png",
+      "stage": "barberRoom"
+    }
   },
   {
     "id": "filas",
@@ -45,16 +54,15 @@
       "style": "fade",
       "color": "#fff700",
       "modelUrl": "/models/filas-v3.glb",
-      "posterUrl": "/images/filas-3d-v3.png",
       "animateSelection": false
     },
     "motto": "Nejlepší poměr cena/noha.",
     "skill": "Mullet sommelier",
+    "profileLabel": "Poznej Filase",
+    "aboutPreview": "Filip je zakladatel a srdce Barber Roomu.",
     "about": "Filip je zakladatel a srdce Barber Roomu. Upravuje vlasy, vousy, zvířata v okolí, občas i architekturu a ega ostatních barberů. Říká se, že jednou ostříhal ovci tak dobře, že si pak sama rezervovala další termín. Umí dát kickflip, ale jen když se nikdo nedívá. Má víc historek než vlasů na podlaze po sobotní šichtě, tak se s ním rozhodně nudit nebudeš.",
     "ig": "@filasmoree",
     "igUrl": "https://www.instagram.com/filasmoree/",
-    "reservioUrl": "https://www.reservio.cz/b/filipbarber",
-    "reservioResourceId": "",
     "services": [
       {
         "id": "haircut",
@@ -88,7 +96,17 @@
       }
     ],
     "photo": "/images/filas.jpg",
-    "photoPosition": "center top"
+    "photoPosition": "center top",
+    "booking": {
+      "provider": "reservio",
+      "url": "https://www.reservio.cz/b/filipbarber",
+      "resourceId": ""
+    },
+    "artwork": {
+      "foreground": "/images/filas-sprite.png",
+      "mask": "/images/filas-silhouette.svg",
+      "stage": "barberRoom"
+    }
   },
   {
     "id": "freezer",
@@ -99,10 +117,11 @@
     },
     "motto": "Střihy stejně cold jako jeho beaty.",
     "skill": "Beard DJ & fade producer",
+    "profileLabel": "Poznej Freezera",
+    "aboutPreview": "Freezer žije v jeskyni s překvapivě kvalitním internetem.",
     "about": "Freezer žije v jeskyni s překvapivě kvalitním internetem a občas i vyleze na denní světlo, aby někomu udělal perfektní střih. Každé ráno nakrmí dva havrany svými beaty a pořád opakuje, že zima je jen mindset. Když přijde do barber shopu, nemusíme zapínat klimatizaci.",
     "ig": "@freezerbeats808",
     "igUrl": "https://www.instagram.com/m/freezerbeats808/",
-    "reservioResourceId": "",
     "services": [
       {
         "id": "haircut",
@@ -121,6 +140,14 @@
       }
     ],
     "photo": "/images/freezer.jpg",
-    "photoPosition": "center center"
+    "photoPosition": "center center",
+    "booking": {
+      "provider": "instagram",
+      "url": "https://www.instagram.com/m/freezerbeats808/"
+    },
+    "artwork": {
+      "foreground": "/images/freezer-character.png",
+      "stage": "barberRoom"
+    }
   }
 ]

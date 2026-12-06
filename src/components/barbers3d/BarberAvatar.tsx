@@ -4,7 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import type { Group } from "three";
 import { Box3, MathUtils, Vector3 } from "three";
-import type { BarberAvatarConfig } from "~/components/BarberCard";
+import type { BarberAvatarConfig } from "~/domain/barbers";
 
 const SKIN = "#e0b08c";
 const PANTS = "#23262b";
@@ -73,7 +73,6 @@ const AnimatedGroup = ({
 
   return (
     <group ref={group}>
-      {/* Brand light — the "light up" half of hover state */}
       <pointLight
         ref={glow}
         position={[0, 1.5, 1.1]}
@@ -99,7 +98,6 @@ export const ProceduralAvatar = ({ config, active, selected }: AvatarProps) => {
 
   return (
     <AnimatedGroup color={color} active={active} selected={selected}>
-      {/* Legs */}
       <mesh position={[-0.15, 0.25, 0]}>
         <boxGeometry args={[0.22, 0.5, 0.24]} />
         <meshStandardMaterial color={PANTS} flatShading />
@@ -109,7 +107,6 @@ export const ProceduralAvatar = ({ config, active, selected }: AvatarProps) => {
         <meshStandardMaterial color={PANTS} flatShading />
       </mesh>
 
-      {/* Sneakers */}
       <mesh position={[-0.15, 0.04, 0.04]}>
         <boxGeometry args={[0.24, 0.09, 0.34]} />
         <meshStandardMaterial color="#dcd8ce" flatShading />
@@ -119,18 +116,15 @@ export const ProceduralAvatar = ({ config, active, selected }: AvatarProps) => {
         <meshStandardMaterial color="#dcd8ce" flatShading />
       </mesh>
 
-      {/* Torso — jacket in barber brand color */}
       <mesh position={[0, 0.95, 0]}>
         <boxGeometry args={[0.72, 0.78, 0.42]} />
         <meshStandardMaterial color={color} flatShading />
       </mesh>
-      {/* Jacket zip stripe */}
       <mesh position={[0, 0.95, 0.215]}>
         <boxGeometry args={[0.06, 0.72, 0.02]} />
         <meshStandardMaterial color={shade(color, 0.45)} flatShading />
       </mesh>
 
-      {/* Arms */}
       <mesh position={[-0.47, 0.98, 0]} rotation={[0, 0, 0.08]}>
         <boxGeometry args={[0.18, 0.62, 0.2]} />
         <meshStandardMaterial color={shade(color, 0.75)} flatShading />
@@ -139,7 +133,6 @@ export const ProceduralAvatar = ({ config, active, selected }: AvatarProps) => {
         <boxGeometry args={[0.18, 0.62, 0.2]} />
         <meshStandardMaterial color={shade(color, 0.75)} flatShading />
       </mesh>
-      {/* Hands */}
       <mesh position={[-0.49, 0.62, 0]}>
         <boxGeometry args={[0.17, 0.14, 0.19]} />
         <meshStandardMaterial color={SKIN} flatShading />
@@ -149,13 +142,11 @@ export const ProceduralAvatar = ({ config, active, selected }: AvatarProps) => {
         <meshStandardMaterial color={SKIN} flatShading />
       </mesh>
 
-      {/* Head */}
       <mesh position={[0, 1.64, 0]}>
         <boxGeometry args={[0.5, 0.52, 0.46]} />
         <meshStandardMaterial color={SKIN} flatShading />
       </mesh>
 
-      {/* Eyes */}
       <mesh position={[-0.11, 1.68, 0.235]}>
         <boxGeometry args={[0.07, 0.09, 0.02]} />
         <meshStandardMaterial color="#111114" flatShading />
@@ -165,14 +156,12 @@ export const ProceduralAvatar = ({ config, active, selected }: AvatarProps) => {
         <meshStandardMaterial color="#111114" flatShading />
       </mesh>
 
-      {/* Hair / headwear per barber style */}
       {config.style === "fade" && (
         <>
           <mesh position={[0, 1.93, 0]}>
             <boxGeometry args={[0.53, 0.13, 0.49]} />
             <meshStandardMaterial color={HAIR_DARK} flatShading />
           </mesh>
-          {/* Fade taper strip */}
           <mesh position={[0, 1.82, -0.225]}>
             <boxGeometry args={[0.51, 0.09, 0.03]} />
             <meshStandardMaterial color={HAIR_DARK} flatShading />
@@ -186,12 +175,10 @@ export const ProceduralAvatar = ({ config, active, selected }: AvatarProps) => {
             <boxGeometry args={[0.53, 0.11, 0.49]} />
             <meshStandardMaterial color={shade(color, 0.55)} flatShading />
           </mesh>
-          {/* Party at the back */}
           <mesh position={[0, 1.58, -0.29]}>
             <boxGeometry args={[0.46, 0.62, 0.14]} />
             <meshStandardMaterial color={shade(color, 0.55)} flatShading />
           </mesh>
-          {/* Front fringe */}
           <mesh position={[0, 1.86, 0.21]}>
             <boxGeometry args={[0.5, 0.12, 0.1]} />
             <meshStandardMaterial color={shade(color, 0.55)} flatShading />
@@ -201,7 +188,6 @@ export const ProceduralAvatar = ({ config, active, selected }: AvatarProps) => {
 
       {config.style === "beanie" && (
         <>
-          {/* Beanie */}
           <mesh position={[0, 1.96, 0]}>
             <boxGeometry args={[0.56, 0.22, 0.52]} />
             <meshStandardMaterial color="#262a31" flatShading />
@@ -214,7 +200,6 @@ export const ProceduralAvatar = ({ config, active, selected }: AvatarProps) => {
             <boxGeometry args={[0.3, 0.06, 0.28]} />
             <meshStandardMaterial color="#262a31" flatShading />
           </mesh>
-          {/* Icy beard */}
           <mesh position={[0, 1.47, 0.2]}>
             <boxGeometry args={[0.42, 0.28, 0.12]} />
             <meshStandardMaterial color="#cfdde4" flatShading />

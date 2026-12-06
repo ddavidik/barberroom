@@ -1,31 +1,32 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { useCarousel } from "~/hooks/useCarousel";
 import { useSfx } from "~/hooks/useSfx";
-import { BarberCard, type Barber } from "~/components/BarberCard";
+import { BarberCard } from "~/components/BarberCard";
 import { BookingProgress } from "~/components/BookingProgress";
-import barbersData from "@content/barbers.json";
+import { ArtworkImage } from "~/components/ui/ArtworkImage";
+import { Link } from "@tanstack/react-router";
+import { barbers, type BarberId } from "~/domain/barbers";
 import site from "@content/site.json";
-const barbers = barbersData as Barber[];
 
 export const BarberSelect = ({
   onBook,
   initialBarber,
 }: {
-  onBook: (barberId: string) => void;
+  onBook: (event: MouseEvent<HTMLAnchorElement>, barberId: BarberId) => void;
   initialBarber?: string;
 }) => {
-  const { activeIndex, goTo, getPosition, onDragStart, onDragEnd } = useCarousel(
+  const { activeIndex, goTo, onDragStart, onDragEnd, onDragCancel } = useCarousel(
     barbers.length,
     Math.max(
       0,
-      barbers.findIndex((b) => b.id === (initialBarber ?? "filas")),
+      barbers.findIndex((barber) => barber.id === (initialBarber ?? "filas")),
     ),
   );
-  const [biographyOpen, setBiographyOpen] = useState<boolean>();
-  const selected = barbers[activeIndex]?.id;
+  const [biographyOpen, setBiographyOpen] = useState(false);
+  const selected = barbers[activeIndex]!;
   const play = useSfx();
   const select = (id: string) => {
-    goTo(barbers.findIndex((b) => b.id === id));
+    goTo(barbers.findIndex((barber) => barber.id === id));
     play("select");
   };
   return (
@@ -35,39 +36,73 @@ export const BarberSelect = ({
         <h1>{site.cs.barbers.heading}</h1>
         <p>{site.cs.ui.rosterHint}</p>
       </header>
-      <div className="mobile-roster" role="group" aria-label={site.cs.barbers.heading}>
-        {barbers.map((barber) => (
+      <noscript>
+        <nav className="no-script-roster" aria-label={site.cs.barbers.heading}>
+          {barbers.map((barber) => (
+            <Link key={barber.id} to="/book" search={{ barber: barber.id }}>
+              {barber.name} — {site.cs.barbers.bookCta}
+            </Link>
+          ))}
+        </nav>
+      </noscript>
+      <div className="barber-selector" role="group" aria-label={site.cs.barbers.heading}>
+        {barbers.map((barber, index) => (
           <button
             key={barber.id}
             type="button"
-            aria-pressed={selected === barber.id}
+            aria-pressed={selected.id === barber.id}
             onClick={() => select(barber.id)}
+            onKeyDown={(event) => {
+              const next =
+                event.key === "ArrowRight"
+                  ? (index + 1) % barbers.length
+                  : event.key === "ArrowLeft"
+                    ? (index + barbers.length - 1) % barbers.length
+                    : event.key === "Home"
+                      ? 0
+                      : event.key === "End"
+                        ? barbers.length - 1
+                        : undefined;
+              if (next === undefined) return;
+              event.preventDefault();
+              select(barbers[next]!.id);
+              event.currentTarget.parentElement
+                ?.querySelectorAll("button")
+                [next]?.focus({ preventScroll: true });
+            }}
           >
-            <img src={barber.photo} alt="" style={{ objectPosition: barber.photoPosition }} />
+            <ArtworkImage
+              asset={`${barber.id}-photo`}
+              sizes="(max-width: 640px) 32px, 44px"
+              fetchPriority="low"
+              alt=""
+              style={{ objectPosition: barber.photoPosition }}
+            />
             <span>{barber.name}</span>
           </button>
         ))}
       </div>
       <div
         className="character-roster"
-        onTouchStart={(e) => e.touches[0] && onDragStart(e.touches[0].clientX)}
-        onTouchEnd={(e) => e.changedTouches[0] && onDragEnd(e.changedTouches[0].clientX)}
+        onTouchCancel={onDragCancel}
+        onTouchStart={(event) => {
+          const touch = event.touches.length === 1 ? event.touches[0] : undefined;
+          if (!touch) return onDragCancel();
+          onDragStart({ x: touch.clientX, y: touch.clientY });
+        }}
+        onTouchEnd={(event) => {
+          const touch = event.changedTouches[0];
+          if (!touch) return onDragCancel();
+          onDragEnd({ x: touch.clientX, y: touch.clientY });
+        }}
       >
-        {barbers.map((barber, index) => (
-          <BarberCard
-            key={barber.id}
-            barber={barber}
-            biographyOpen={biographyOpen}
-            onBiographyChange={setBiographyOpen}
-            position={getPosition(index)}
-            selected={selected === barber.id}
-            onSelect={() => select(barber.id)}
-            onBook={() => {
-              goTo(index);
-              onBook(barber.id);
-            }}
-          />
-        ))}
+        <BarberCard
+          key={selected.id}
+          barber={selected}
+          biographyOpen={biographyOpen}
+          onBiographyChange={setBiographyOpen}
+          onBook={(event) => onBook(event, selected.id)}
+        />
       </div>
     </section>
   );

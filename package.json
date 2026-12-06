@@ -4,14 +4,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev --port 3001",
-    "build": "vite build",
+    "build": "bun run validate:content && bun run assets:build && vite build && bun scripts/prepare-delivery.ts",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "postinstall": "bunx simple-git-hooks"
+    "postinstall": "bunx simple-git-hooks",
+    "test": "bun test tests/*.test.ts",
+    "validate:content": "bun scripts/validate-content.ts",
+    "assets:build": "bun scripts/optimize-artwork.ts && bun scripts/prepare-fonts.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

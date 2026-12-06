@@ -1,0 +1,38 @@
+:root {
+  --font-display: "TT Octosquares Trial", system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+  --font-logo: "Nunito", sans-serif;
+  --surface-scene: #080a08;
+  --surface-panel: #141715;
+  --border-panel: #444944;
+  --text-primary: #f1f1e7;
+  --text-secondary: #b8bfb4;
+  --action: #fff700;
+  --focus: var(--action);
+  --neon-glow: #ff2200;
+  --tube-core: #fffbc1;
+  --metal-highlight: #858982;
+  --metal-edge: #555953;
+  --metal-mid: #343932;
+  --metal-dark: #292e28;
+  --control-shadow: #030403;
+  --selection-wash: #fff7000d;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --motion-control: 160ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --steel-texture:
+    linear-gradient(transparent, #080a0890 48%, #080a08 95%),
+    repeating-linear-gradient(
+      90deg,
+      #555953 0 94px,
+      #858982 97px,
+      #343932 102px,
+      #292e28 107px,
+      #60655d 112px,
+      #555953 120px
+    );
+}

@@ -1,71 +1,101 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useSettings } from "~/context/SettingsContext";
 
 export type SfxName = "select" | "back" | "confirm" | "glitch";
-
-const FILES: Record<SfxName, string> = {
+const files: Record<SfxName, string> = {
   select: "/sfx/click3.ogg",
   back: "/sfx/rollover4.ogg",
-  confirm: "/sfx/confirm.ogg",
+  confirm: "/sfx/rollover4.ogg",
   glitch: "/sfx/glitch.ogg",
 };
-
-const GAIN = 0.15;
-
-// Module-level singleton — one AudioContext for the whole app
-let ctx: AudioContext | null = null;
-let unlocked = false;
-let binding = false;
-const buffers = new Map<SfxName, AudioBuffer>();
-
-// Autoplay policy: AudioContext may only start after a real user gesture.
-// Bind one-time unlock listeners; before unlock, play() is a silent no-op.
-const unlock = () => {
-  if (!ctx) ctx = new AudioContext();
-  if (ctx.state === "suspended") void ctx.resume();
-  unlocked = true;
-  for (const [name, url] of Object.entries(FILES) as [SfxName, string][]) {
-    if (buffers.has(name)) continue;
-    fetch(url)
-      .then((res) => res.arrayBuffer())
-      .then((data) => ctx!.decodeAudioData(data))
-      .then((buf) => buffers.set(name, buf))
-      .catch(() => {
-        // Missing/corrupt asset — stay silent rather than throw
-      });
-  }
+let context: AudioContext | null = null;
+let consumers = 0;
+const buffers = new Map<string, AudioBuffer>();
+const loads = new Map<string, Promise<AudioBuffer>>();
+const sources = new Set<AudioBufferSourceNode>();
+const load = (audio: AudioContext, path: string) => {
+  const cached = buffers.get(path);
+  if (cached) return Promise.resolve(cached);
+  const pending = loads.get(path);
+  if (pending) return pending;
+  const request = fetch(path)
+    .then((response) => {
+      if (!response.ok) throw new Error(`Sound unavailable: ${path}`);
+      return response.arrayBuffer();
+    })
+    .then((data) => audio.decodeAudioData(data))
+    .then((buffer) => {
+      if (context === audio) buffers.set(path, buffer);
+      return buffer;
+    })
+    .finally(() => {
+      if (loads.get(path) === request) loads.delete(path);
+    });
+  loads.set(path, request);
+  return request;
 };
-
-if (typeof window !== "undefined" && !binding) {
-  binding = true;
-  const onGesture = () => {
-    if (!unlocked) unlock();
-    window.removeEventListener("pointerdown", onGesture);
-    window.removeEventListener("keydown", onGesture);
-    window.removeEventListener("touchstart", onGesture);
+const silence = () => {
+  for (const source of sources) {
+    try {
+      source.stop();
+    } catch {}
+  }
+  sources.clear();
+};
+const playBuffer = (audio: AudioContext, buffer: AudioBuffer) => {
+  const source = audio.createBufferSource();
+  const gain = audio.createGain();
+  gain.gain.value = 0.15;
+  source.buffer = buffer;
+  source.connect(gain);
+  gain.connect(audio.destination);
+  sources.add(source);
+  source.onended = () => {
+    source.disconnect();
+    gain.disconnect();
+    sources.delete(source);
   };
-  window.addEventListener("pointerdown", onGesture);
-  window.addEventListener("keydown", onGesture);
-  window.addEventListener("touchstart", onGesture);
-}
-
-/** Game-menu blips. Respects the sound toggle from SettingsContext; no-op before first user gesture. */
+  source.start();
+};
 export const useSfx = () => {
   const { sound } = useSettings();
-
-  return useCallback(
-    (name: SfxName, enabled = sound) => {
-      if (!enabled || !unlocked || !ctx) return;
-      const buf = buffers.get(name);
-      if (!buf) return;
-      const source = ctx.createBufferSource();
-      source.buffer = buf;
-      const gain = ctx.createGain();
-      gain.gain.value = GAIN;
-      source.connect(gain);
-      gain.connect(ctx.destination);
-      source.start();
-    },
-    [sound],
-  );
+  const preference = useRef(sound);
+  const mounted = useRef(false);
+  preference.current = sound;
+  useEffect(() => {
+    mounted.current = true;
+    consumers++;
+    return () => {
+      mounted.current = false;
+      if (--consumers === 0) {
+        silence();
+        const previous = context;
+        context = null;
+        buffers.clear();
+        loads.clear();
+        void previous?.close().catch(() => {});
+      }
+    };
+  }, []);
+  useEffect(() => {
+    if (!sound) silence();
+  }, [sound]);
+  return useCallback((name: SfxName, enabled = preference.current) => {
+    if (!enabled) return;
+    try {
+      const audio = context ?? new AudioContext();
+      context = audio;
+      void Promise.all([audio.resume(), load(audio, files[name])])
+        .then(([, buffer]) => {
+          if (
+            mounted.current &&
+            preference.current &&
+            context === audio &&
+            audio.state === "running"
+          )
+            playBuffer(audio, buffer);
+        })
+        .catch(() => {});
+    } catch {}
+  }, []);
 };

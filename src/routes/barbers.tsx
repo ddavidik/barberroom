@@ -1,69 +1,47 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import type { MouseEvent } from "react";
 import { BarberSelect } from "~/components/BarberSelect";
 import { GlitchTransition } from "~/components/GlitchTransition";
-import { useSfx } from "~/hooks/useSfx";
-import type { Barber } from "~/components/BarberCard";
-import barbersData from "@content/barbers.json";
-import site from "@content/site.json";
-
-const barbers = barbersData as Barber[];
-
-// Glitch beat between character select and service select
-const GLITCH_MS = 900;
+import { Scene } from "~/components/ui/Scene";
+import { findBarber, type BarberId } from "~/domain/barbers";
+import { useHandoff, HANDOFF_MS } from "~/hooks/useHandoff";
+import { artwork } from "~/components/ui/ArtworkImage";
+import { pageHead } from "~/domain/seo";
 
 const CharacterSelectPage = () => {
-  const navigate = useNavigate();
+  const navigate = Route.useNavigate();
   const { barber: initialBarber } = Route.useSearch();
-  const play = useSfx();
-  const [pendingName, setPendingName] = useState<string | null>(null);
-  const timerRef = useRef<number | null>(null);
-
-  useEffect(
-    () => () => {
-      if (timerRef.current !== null) clearTimeout(timerRef.current);
-    },
-    [],
-  );
-
-  const openBook = useCallback(
-    (barberId: string) => {
-      if (pendingName !== null) return;
-      const barber = barbers.find((b) => b.id === barberId);
-      if (!barber) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const { label, begin } = useHandoff();
+  const openBook = (event: MouseEvent<HTMLAnchorElement>, barberId: BarberId) => {
+    const barber = findBarber(barberId);
+    if (barber)
+      begin(event, barber.name, () => {
         void navigate({ to: "/book", search: { barber: barberId } });
-        return;
-      }
-      play("glitch");
-      setPendingName(barber.name);
-      timerRef.current = window.setTimeout(() => {
-        navigate({ to: "/book", search: { barber: barberId } });
-      }, GLITCH_MS);
-    },
-    [navigate, pendingName, play],
-  );
-
+      });
+  };
   return (
-    <>
+    <Scene className="roster-world">
       <BarberSelect onBook={openBook} initialBarber={initialBarber} />
-      {/* Hand-off FX — barber name glitch before the reserve screen */}
-      {pendingName && (
-        <GlitchTransition label={pendingName} durationMs={GLITCH_MS} variant="character" />
-      )}
-    </>
+      {label && <GlitchTransition label={label} durationMs={HANDOFF_MS} variant="character" />}
+    </Scene>
   );
 };
-
 export const Route = createFileRoute("/barbers")({
-  validateSearch: (search: Record<string, unknown>): { barber?: string } => ({
-    barber:
-      typeof search.barber === "string" && barbers.some((barber) => barber.id === search.barber)
-        ? search.barber
-        : undefined,
+  validateSearch: (search: Record<string, unknown>): { barber?: BarberId } => ({
+    barber: findBarber(search.barber)?.id,
   }),
   head: () => ({
-    meta: [{ title: `${site.cs.barbers.heading} — ${site.seo.siteName}` }],
+    ...pageHead("barbers"),
+    links: [
+      ...pageHead("barbers").links,
+      {
+        rel: "preload",
+        as: "image",
+        imageSrcSet: artwork("room").srcSet,
+        imageSizes: "(max-width: 640px) calc(100vw - 40px), (max-width: 899px) 640px, 54vw",
+        fetchPriority: "high",
+      },
+    ],
   }),
   component: CharacterSelectPage,
 });

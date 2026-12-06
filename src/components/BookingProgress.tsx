@@ -1,7 +1,8 @@
 import { useSfx } from "~/hooks/useSfx";
 import { Link } from "@tanstack/react-router";
+import type { BarberId } from "~/domain/barbers";
 import site from "@content/site.json";
-export const BookingProgress = ({ step, barber }: { step: number; barber?: string }) => {
+export const BookingProgress = ({ step, barber }: { step: number; barber?: BarberId }) => {
   const play = useSfx();
   return (
     <ol className="booking-progress" aria-label={site.cs.ui.progress}>
