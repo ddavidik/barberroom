@@ -1,0 +1,81 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  background: var(--surface-scene);
+  color: var(--text-primary);
+}
+.scene-steel {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--steel-texture);
+}
+.home-link {
+  position: absolute;
+  z-index: 50;
+  left: 8px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+}
+.brand-symbol {
+  display: block;
+  width: 96px;
+  height: 96px;
+  filter: brightness(0) invert(0.9);
+}
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 112px;
+  padding: 12px;
+  color: var(--surface-panel);
+  background: var(--action);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+.game-screen {
+  max-width: 1280px;
+  padding: 96px 32px 32px;
+  margin: auto;
+}
+.screen-heading {
+  margin-bottom: 24px;
+}
+.screen-heading h1 {
+  color: var(--action);
+}
+.screen-heading p {
+  margin-top: 12px;
+  color: var(--text-secondary);
+}
+.not-found {
+  padding: 120px 24px;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+@media (max-width: 640px) {
+  .home-link {
+    left: 0;
+    width: 80px;
+    height: 80px;
+  }
+  .brand-symbol {
+    width: 80px;
+    height: 80px;
+  }
+  .skip-link {
+    left: 80px;
+  }
+  .game-screen {
+    padding-inline: 20px;
+  }
+}

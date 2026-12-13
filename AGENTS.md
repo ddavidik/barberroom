@@ -1,4 +1,4 @@
-# AGENTS.md — Barber Room
+# AGENTS.md — Barber Room Prague
 
 ## Skills
 
@@ -12,7 +12,7 @@ Default to `caveman-full` style (ultra-compressed). Grammar optional.
 
 Commit to the **industrial / street / graffiti-neon** aesthetic:
 
-- Sheet metal corrugated grey background (CSS-only, light mode)
+- Dark corrugated steel scene (CSS-only), shared by home, roster, services and game chrome; see DESIGN.md
 - Neon yellow `#fff700` + bright red glow `#ff2200` accents
 - `TT Octosquares Trial` font (self-hosted, Variable woff) for headings — ExtraBold (800)
 - Czech user-facing text, content in JSON files

@@ -1,33 +1,299 @@
 {
   "seo": {
-    "defaultTitle": "Barber Room Prague — Nekompromisní barber shop",
-    "defaultDescription": "Barber Room - nekompromisní barber shop v Praze na Vyšehradské. Filas, Lukáš, Freezer. Rezervuj přes Reservio.",
     "siteUrl": "https://barberroomprague.netlify.app",
     "ogImage": "/images/barber-room-og-image.png",
     "ogImageWidth": 1200,
     "ogImageHeight": 630,
-    "siteName": "Barber Room Prague"
+    "siteName": "Barber Room Prague",
+    "pages": {
+      "home": {
+        "title": "Barber Shop v Praze | Barber Room Prague",
+        "description": "Barber Room Prague - nekompromisní barber shop v Praze na Vyšehradské. Filas, Lukáš, Freezer. Rezervuj přes Reservio."
+      },
+      "barbers": {
+        "title": "Vyber svého barbera | Barber Room Prague",
+        "description": "Filas, Lukáš a Freezer. Poznej barbery na Vyšehradské v Praze a vyber si službu nebo napiš přímo barberovi."
+      },
+      "booking": {
+        "title": "Vyber službu | Barber Room Prague",
+        "description": "Vyber službu u svého barbera. Rezervace pokračuje na Reserviu nebo přes Instagram."
+      },
+      "filas": {
+        "title": "Kickflip směna — Filas | Barber Room Prague",
+        "description": "Třicet vteřin do šichty. Žádný čas na držkopád."
+      },
+      "lukas": {
+        "title": "Tetřeví poplach — Lukáš | Barber Room Prague",
+        "description": "Skotská mlha. Osm tetřevů. Jedna píšťalka."
+      },
+      "freezer": {
+        "title": "Cold Beats — Freezer | Barber Room Prague",
+        "description": "Dva pady. Dva havrani. Žádný slitování."
+      },
+      "notFound": {
+        "title": "Stránka nenalezena | Barber Room Prague",
+        "description": "Stránka nenalezena"
+      }
+    }
   },
   "cs": {
     "nav": {
-      "barbers": "Barbers",
+      "barbers": "Barbeři",
       "contact": "Kontakt"
     },
     "about": {
       "label": "O nás",
       "heading": "Nekompromisní barber shop ",
-      "body": "Barber Room je místo, kde se setkává řemeslo s ulicí. Žádné zbytečnosti, jen ostrá práce, správná muzika a parta lidí, co to berou vážně. Uvnitř se střihá s chirurgickou přesností, ale zároveň se občas stane, že ti barber během cutu vysvětlí, proč bys měl investovat do pštrosí farmy v Portugalsku. Vždycky to dává až podezřele velký smysl."
+      "paragraphs": [
+        "Ten OG Barber Room.",
+        "V roce 2021 ho Filas otevřel na Těšnově. Od tý doby přibyly historky, pár zvláštních známostí a nová adresa: Vyšehradská 7. Tuhle část našeho příběhu můžeme říkat veřejně.",
+        "Okolnosti, za kterých se Filas během působení na Těšnově stal čestným členem rumunského svazu včelařů, zatím rozebírat nebudeme.",
+        "Vzali jsme s sebou strojky, křesla, muziku i toho zvláštního holuba, co se tvářil jako provozní. Vlastně, nikdo ho nebral. Prostě ráno seděl před novým shopem.",
+        "Uvnitř pokračuje všechno, kvůli čemu se k nám chodí: čistý střih, poctivá práce a historky, u kterých se radši neptej na svědky. Holub má na starosti reklamace. Žádnou zatím neuznal."
+      ]
     },
     "barbers": {
-      "label": "Barbers",
-      "heading": "CHOOSE YOUR BARBER",
-      "bookCta": "Rezervovat"
+      "label": "Barbeři",
+      "heading": "Vyber svého barbera",
+      "bookCta": "Vybrat službu"
+    },
+    "flow": {
+      "start": {
+        "cta": "Vybrat barbera",
+        "addressLine": "Vyšehradská 413/7, 128 00 Nové Město"
+      }
+    },
+    "booking": {
+      "barberSelect": {
+        "heading": "Vyber svého barbera"
+      },
+      "serviceSelect": {
+        "heading": "Co to bude?",
+        "confirmCta": "Rezervovat",
+        "backCta": "Změnit barbera",
+        "loadingCta": "Vstupuješ do rezervace"
+      },
+      "freezerFallback": {
+        "cta": "Napiš mi na Instagram"
+      },
+      "options": {
+        "label": "Nastavení",
+        "language": "Jazyk",
+        "cs": "Čeština",
+        "enComingSoon": "English soon",
+        "sound": "Zvuk",
+        "on": "Zapnuto",
+        "off": "Vypnuto",
+        "onShort": "ZAP.",
+        "offShort": "VYP."
+      }
     },
     "footer": {
       "addressStreet": "Vyšehradská 413/7,",
       "addressCity": "128 00 Nové Město",
       "reservio": "Rezervuj přes Reservio",
-      "copyright": "© 2026 Barber Room"
+      "copyright": "© 2026 Barber Room Prague"
+    },
+    "ui": {
+      "home": "Barber Room Prague — domů",
+      "homeCta": "Domů",
+      "notFound": "Stránka nenalezena",
+      "skip": "Přejít na obsah",
+      "brand": ["BARBER", "ROOM"],
+      "location": "PRAHA | VYŠEHRADSKÁ 7",
+      "steps": ["Barber", "Služba", "Rezervace"],
+      "progress": "Postup rezervace",
+      "newTab": "Otevře se v nové kartě",
+      "selected": "Vybráno",
+      "select": "Vybrat",
+      "profile": "Více o barberovi",
+      "rosterHint": "Komu dáš důvěru? A přístup ke krku.",
+      "serviceHint": "Vyber službu. Termín doladíš přímo s barberem.",
+      "reservio": "Reservio",
+      "instagram": "Instagram DM",
+      "back": "Zpět",
+      "portal": "Vstupuješ do rezervace",
+      "shopTag": "ŘEMESLO × ULICE",
+      "serviceStep": "02 / VYBER SLUŽBU",
+      "barberStep": "01 / VYBER BARBERA",
+      "previousBarber": "Předchozí barber",
+      "nextBarber": "Další barber",
+      "handoffNote": "Pokračuješ na rezervační stránku nebo Instagram."
+    },
+    "hero": {
+      "start": "Vstoupit do menu",
+      "menu": "Hlavní menu",
+      "reserve": "Rezervovat",
+      "about": "O nás",
+      "location": "Kde nás najdeš",
+      "settings": "Nastavení",
+      "back": "Zpět do menu",
+      "directions": "Otevřít mapu",
+      "tagline": "Řemeslo. Ulice. Tvůj barber.",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Vy%C5%A1ehradsk%C3%A1+413%2F7+Praha"
+    },
+    "games": {
+      "menu": "Hry",
+      "play": "Hrát s Filasem",
+      "back": "Zpět na výběr",
+      "home": "Hlavní menu",
+      "eyebrow": "BARBER ROOM / ARCADE 01",
+      "title": "Kickflip směna",
+      "subtitle": "Třicet vteřin do šichty. Žádný čas na držkopád.",
+      "distance": "Ujeto",
+      "best": "Osobní rekord",
+      "time": "Do šichty",
+      "endless": "Volná jízda",
+      "unit": "m",
+      "start": "Jdeme na to",
+      "readyTitle": "Ulice patří tobě.",
+      "readyBody": "Přes bedny skoč. Pod cedulemi projeď. Dostaň Filase do shopu za 30 vteřin.",
+      "jump": "Skočit",
+      "jumpHint": "Mezerník / ↑ / klepnutí na hru",
+      "groundHint": "Bedna? Přeskočit.",
+      "airHint": "Cedule? Zůstat dole.",
+      "pause": "Pauza",
+      "resume": "Pokračovat",
+      "pausedTitle": "DĚLEEEJ!",
+      "pausedBody": "Už jsi tam měl bejt 4 minuty ty magore!",
+      "pausedResume": "Už jedu!",
+      "crashedTitle": "Dneska bez kickflipu.",
+      "crashedBody": "Otřep kolena. Další jízda bude tvoje.",
+      "wonTitle": "Na směně včas.",
+      "wonBody": "Ulice za tebou, první střih před tebou. Nebo ještě jedno kolečko?",
+      "retry": "Nová jízda",
+      "continue": "Jet dál · nekonečná jízda",
+      "book": "Rezervovat u Filase",
+      "loading": "Připravuju skejt…",
+      "loadError": "Filas se nenačetl. Zkus to znovu.",
+      "reload": "Načíst znovu",
+      "countdown": "Připrav se",
+      "localNote": "Rekord na tomto zařízení. Společný žebříček chystáme.",
+      "canvasLabel": "Filas na skejtu. Přeskakuj bedny a podjížděj zavěšené cedule.",
+      "streetSign": "POZOR",
+      "shopSign": "BARBER ROOM",
+      "district": "PRAHA / STREET RUN",
+      "completed": "Směna splněna",
+      "score": "Tvoje jízda",
+      "sound": "Zvuk",
+      "soundOn": "Zapnutý",
+      "soundOff": "Vypnutý",
+      "characterLabel": "01 / FILAS",
+      "secondsUnit": "s",
+      "freezerTitle": "Cold Beats",
+      "lukasTitle": "Tetřeví poplach",
+      "comingSoon": "Připravujeme",
+      "filasName": "Filas",
+      "freezerName": "Freezer",
+      "lukasName": "Lukáš",
+      "canvasError": "Herní plátno není v tomto prohlížeči dostupné."
+    },
+    "lukasGame": {
+      "eyebrow": "BARBER ROOM / ARCADE 02",
+      "title": "Tetřeví poplach",
+      "subtitle": "Skotská mlha. Osm tetřevů. Jedna píšťalka.",
+      "play": "Hrát s Lukášem",
+      "birds": "Vyplašeno",
+      "time": "Do návratu",
+      "points": "bodů",
+      "start": "Vyrazit do vřesu",
+      "readyTitle": "Vřes něco skrývá.",
+      "readyBody": "Vyplaš 8 tetřevů a vrať se do 60 vteřin. Každá výprava má jiné úkryty. Dva ptáci jednou přeskočí jinam — sleduj je!",
+      "whistle": "Zapískat",
+      "recover": "Nádech…",
+      "controls": "Pohyb: WASD / šipky / klepnutí. Píšťalka: podrž mezerník nebo tlačítko, pusť pro zapískání. Tmavé mokřiny zpomalují.",
+      "pausedTitle": "Hory počkají.",
+      "pausedBody": "Čas stojí. Pokračování začne odpočtem.",
+      "wonTitle": "Tetřevi mají padla.",
+      "wonBody": "Všech osm ve vzduchu, Lukáš zpátky u chaty. Mise splněna.",
+      "lostTitle": "Chata byla moc daleko.",
+      "lostBody": "Čas vypršel. Získané body zůstávají, bonus za návrat tentokrát ne.",
+      "retry": "Další výprava",
+      "book": "Rezervovat u Lukáše",
+      "loading": "Lukáš si bere píšťalku…",
+      "loadError": "Postava se nenačetla. Zkus ji načíst znovu.",
+      "canvasError": "Herní plátno není v tomto prohlížeči dostupné.",
+      "canvasLabel": "Skotská mýtina. WASD, šipky nebo klepnutí pro pohyb. Podrž a pusť mezerník pro silnější píšťalku. Sleduj unikající ptáky. Po osmi se vrať k chatě.",
+      "findObjective": "Šustící vřes skrývá ptáky. Podrž píšťalku pro větší dosah a komba.",
+      "returnObjective": "Všech 8! Mlha houstne. Sleduj žluté světlo chaty.",
+      "hut": "CHATA",
+      "returnLabel": "ZPÁTKY SEM",
+      "region": "SKOTSKO / TETŘEVÍ HLÍDKA",
+      "empty": "Tady se nic nehnulo. Zkus šustící vřes.",
+      "found": "Tetřev ve vzduchu!",
+      "blocked": "Tudy cesta nevede. Klepni na volnou zem.",
+      "scoreNote": "100 za ptáka · kombo +100 za každého dalšího · zlatý +300 · návrat +10 za vteřinu.",
+      "localNote": "Rekord této výpravy na tomto zařízení. Hra není podmínkou rezervace.",
+      "currentScore": "Skóre",
+      "combo": "KOMBO",
+      "escaped": "Přeskočil! Sleduj další keř.",
+      "goldCaught": "Zlatý tetřev získán!",
+      "goldActive": "Zlatý tetřev! Zbývá",
+      "goldHint": "Zlatý tetřev se ukáže jen na chvíli.",
+      "charge": "Síla píšťalky",
+      "release": "Pustit!",
+      "chargeHint": "Klepni krátce · podrž 1,2 s pro plný dosah",
+      "bog": "Mokřina! Suchá zem je rychlejší.",
+      "goldGone": "Zlatý tetřev už odletěl."
+    },
+    "freezerGame": {
+      "title": "Cold Beats",
+      "eyebrow": "BARBER ROOM / ARCADE 03",
+      "subtitle": "Dva pady. Dva havrani. Žádný slitování.",
+      "score": "Skóre",
+      "combo": "Kombo",
+      "time": "Do konce",
+      "tempo": "120 BPM / 45 s",
+      "progress": "Průběh skladby",
+      "phrases": ["01 / Najdi groove", "02 / Mezi beaty", "03 / Nádech", "04 / Oba naráz"],
+      "ravens": {
+        "watching": "Havrani čekají, co předvedeš.",
+        "happy": "Havrani jedou s tebou!",
+        "judging": "Ten pohled… havrani tě soudí."
+      },
+      "judgments": {
+        "perfect": "PŘESNĚ!",
+        "good": "DOBRÝ",
+        "miss": "MIMO"
+      },
+      "grades": {
+        "gold": "Zlato. Havraní respekt.",
+        "silver": "Stříbro. To má groove.",
+        "bronze": "Bronz. Led se láme.",
+        "practice": "Ještě jeden beat?"
+      },
+      "readyTitle": "Rozjeď to, Freezere.",
+      "readyBody": "Tref žlutý a zelený pad, když nota dorazí do rámečku. Zkus offbeaty i oba pady naráz. Chyba shodí kombo, hudba jede dál.",
+      "pausedTitle": "Beat počká.",
+      "pausedBody": "Pokračuj po odpočtu tam, kde jsi skončil.",
+      "resultBody": "Zlato od 90 %, stříbro od 70 %, bronz od 45 %. Přesné trefy mají plnou váhu, dobré 65 %. Chyby přesnost snižují.",
+      "accuracy": "Přesnost",
+      "bestCombo": "Nejdelší kombo",
+      "canvasLabel": "Freezer ve studiu se dvěma havrany. Žluté a zelené noty padají do dvou rámečků.",
+      "loading": "Zapojování studia…",
+      "loadError": "Freezer se nenačetl. Zkus to znovu.",
+      "canvasError": "Prohlížeč nepodporuje herní plátno.",
+      "start": "Pustit beat",
+      "retry": "Další pokus",
+      "book": "Rezervovat u Freezera",
+      "play": "Hrát s Freezerem",
+      "pads": ["Levý pad", "Pravý pad"],
+      "keys": ["D / ←", "K / →"],
+      "controls": "Klepni na pady nebo hraj D / K či ← / →. Oba pady lze stisknout současně. P / Esc = pauza. Držení klávesy neopakuje úder.",
+      "muted": "Zvuk je vypnutý. Zapni ho pro beat, nebo hraj podle padajících not.",
+      "audioError": "Zvuk není dostupný. Hra pokračuje podle vizuálních not.",
+      "localNote": "Rekord na tomto zařízení; při blokovaném úložišti jen v této relaci.",
+      "trackNote": "Původní syntetický beat pro tuto hru. Freezerův vlastní track můžeme přidat později."
+    },
+    "business": {
+      "name": "Barber Room Prague",
+      "streetAddress": "Vyšehradská 413/7",
+      "addressLocality": "Praha",
+      "postalCode": "128 00",
+      "addressCountry": "CZ"
     }
+  },
+  "assets": {
+    "barberRoomStage": "/images/barber-room-stage-v4.png"
   }
 }

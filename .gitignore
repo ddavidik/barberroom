@@ -11,3 +11,10 @@ dist
 src/routeTree.gen.ts
 .bun
 .env
+.hallmark
+.kilo
+test-results
+playwright-report
+docs/reviews/
+docs/artwork-review/
+generated_images/

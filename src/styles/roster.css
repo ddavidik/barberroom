@@ -1,0 +1,335 @@
+.roster-screen .booking-progress {
+  margin-bottom: 16px;
+}
+.barber-selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.barber-selector button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 8px;
+  border: 1px solid var(--border-panel);
+  background: var(--surface-panel);
+  color: var(--text-secondary);
+  transition:
+    color var(--motion-control) var(--ease-out),
+    border-color var(--motion-control) var(--ease-out);
+}
+.barber-selector button::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 0;
+  height: 3px;
+  background: var(--action);
+  transform: scaleX(0);
+  transition: transform var(--motion-control) var(--ease-out);
+}
+.barber-selector button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  border-color: var(--action);
+  color: var(--action);
+}
+.barber-selector button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+.barber-selector img {
+  display: block;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 44px;
+  object-fit: cover;
+  filter: saturate(0.6);
+}
+.barber-selector button[aria-pressed="true"] img {
+  filter: none;
+}
+.barber-selector span {
+  min-width: 0;
+  font: 800 0.8rem/1.4 var(--font-display);
+}
+.character-roster {
+  min-width: 0;
+  touch-action: pan-y;
+}
+.character-card {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  max-width: 640px;
+  margin-inline: auto;
+}
+.character-portrait {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--border-panel);
+  overflow: hidden;
+  background: var(--surface-panel);
+}
+.layered-character,
+.layered-character-person {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.layered-character-room {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+}
+.character-ground {
+  position: absolute;
+  left: 21%;
+  bottom: 11%;
+  width: 30%;
+  height: 2%;
+  border-radius: 50%;
+  background: #080a08b3;
+  filter: blur(5px);
+}
+.character-card[data-barber="freezer"] .character-ground {
+  bottom: 10%;
+}
+.layered-character-motion {
+  position: absolute;
+  left: 3%;
+  bottom: 10%;
+  width: 66%;
+  height: 76%;
+  animation: stage-arrive 280ms var(--ease-out);
+}
+.layered-character-person img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.character-photo-fallback {
+  position: absolute;
+  left: 14%;
+  bottom: 10%;
+  width: 44%;
+  height: 58%;
+  object-fit: cover;
+  border: 1px solid var(--border-panel);
+}
+.character-info {
+  min-width: 0;
+}
+.character-name {
+  color: var(--text-primary);
+  font: 800 clamp(2.25rem, 4.5vw, 4rem)/1 var(--font-display);
+  text-transform: uppercase;
+}
+.character-skill {
+  margin-top: 12px;
+  color: var(--action);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.character-motto {
+  margin-top: 16px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+.character-info .btn-neon {
+  width: 100%;
+  justify-content: center;
+  margin-top: 24px;
+}
+.character-bio {
+  margin-top: 24px;
+  border: 1px solid var(--border-panel);
+  background: var(--surface-panel);
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+.character-bio .disclosure-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 16px;
+  color: var(--action);
+  font: 800 1rem/1.5 var(--font-display);
+  transition: background var(--motion-control) var(--ease-out);
+}
+.character-bio .disclosure-toggle:is(:hover, :focus-visible) {
+  background: var(--selection-wash);
+}
+.character-bio .disclosure-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.character-bio .disclosure-preview {
+  color: var(--text-secondary);
+  font: 400 1rem/1.6 var(--font-body);
+}
+.character-bio .disclosure-toggle svg {
+  flex-shrink: 0;
+  color: var(--action);
+}
+.character-bio .disclosure-body {
+  padding: 0 16px 16px;
+}
+.character-bio .character-instagram {
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.character-instagram svg {
+  flex-shrink: 0;
+}
+.character-bio .character-instagram:is(:hover, :focus-visible) {
+  color: var(--action);
+}
+.character-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding-block: 8px;
+  color: var(--text-secondary);
+  font: 600 0.875rem/1.5 var(--font-display);
+  text-decoration: none;
+}
+.character-play svg {
+  flex-shrink: 0;
+  width: 20px;
+}
+.character-play:is(:hover, :focus-visible) {
+  color: var(--action);
+}
+.no-script-roster {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.no-script-roster a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--action);
+}
+@keyframes stage-arrive {
+  from {
+    opacity: 0.6;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (min-width: 900px) {
+  .roster-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    column-gap: 48px;
+  }
+  .roster-screen > .booking-progress,
+  .character-roster,
+  .no-script-roster {
+    grid-column: 1 / -1;
+  }
+  .roster-screen .screen-heading {
+    align-self: end;
+  }
+  .roster-screen .screen-heading h1 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .barber-selector {
+    align-self: end;
+  }
+  .character-card {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 48px;
+    max-width: none;
+  }
+  .character-info {
+    width: 100%;
+    max-width: 420px;
+    padding-block: clamp(24px, 8vw, 104px) 24px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 640px) {
+  .roster-screen {
+    padding-top: 88px;
+  }
+  .roster-screen .booking-progress {
+    margin-bottom: 12px;
+  }
+  .roster-screen .screen-heading {
+    margin-bottom: 16px;
+  }
+  .roster-screen .screen-heading h1 {
+    font-size: clamp(1.25rem, 5.7vw, 1.75rem);
+  }
+  .roster-screen .screen-heading p {
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+  .barber-selector {
+    margin-bottom: 16px;
+  }
+  .barber-selector button {
+    gap: 6px;
+    min-height: 52px;
+    padding: 6px;
+  }
+  .barber-selector img {
+    flex-basis: 32px;
+    width: 32px;
+    height: 36px;
+  }
+  .barber-selector span {
+    font-size: 0.75rem;
+  }
+  .character-card {
+    gap: 20px;
+  }
+  .character-name {
+    font-size: 2rem;
+  }
+  .character-skill {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+  .character-motto {
+    margin-top: 8px;
+  }
+  .character-info .btn-neon {
+    margin-top: 16px;
+  }
+  .character-bio {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 379px) {
+  .barber-selector img {
+    display: none;
+  }
+}

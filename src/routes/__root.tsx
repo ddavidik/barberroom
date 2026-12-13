@@ -1,45 +1,62 @@
 /// <reference types="vite/client" />
 import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { ArtworkImage } from "~/components/ui/ArtworkImage";
 import appCss from "~/styles/app.css?url";
 
-import { Footer } from "~/components/Footer";
-import { useRevealOnScroll } from "~/hooks/useReveal";
+import { Scene } from "~/components/ui/Scene";
+import { SettingsProvider } from "~/context/SettingsContext";
+import { useSfx } from "~/hooks/useSfx";
+import { mainMenuDestination } from "~/domain/navigation";
+import { getCspNonce } from "~/domain/csp";
 import site from "@content/site.json";
 
 const RootComponent = () => {
-  useRevealOnScroll();
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => {
+    setInteractive(true);
+    let fontFrame: number | undefined;
+    const paintFrame = requestAnimationFrame(() => {
+      fontFrame = requestAnimationFrame(() => {
+        void import("~/styles/heading-font.css").catch(() => undefined);
+      });
+    });
+    return () => {
+      cancelAnimationFrame(paintFrame);
+      if (fontFrame !== undefined) cancelAnimationFrame(fontFrame);
+    };
+  }, []);
 
   return (
-    <>
-      <header
-        className="fixed top-0 left-0 right-0 z-50 flex h-14 items-center gap-3 px-6"
-        style={{
-          background: "rgba(0, 0, 0, 0.75)",
-          backdropFilter: "blur(8px)",
-          borderBottom: "1px solid rgba(255,247,0,0.08)",
-        }}
-      >
-        <Link to="/" aria-label="Barber Room — domů">
-          <img src="/images/logo-trans.png" alt="Barber Room" className="h-full w-auto" />
-        </Link>
-        <span
-          className="font-graffiti tracking-wider text-white"
-          style={{
-            fontSize: "clamp(0.8rem, 3vw, 1.2rem)",
-            letterSpacing: "0.12em",
-            lineHeight: 1,
-            animationDuration: "10s",
-          }}
-        >
-          BARBER ROOM PRAGUE
-        </span>
-      </header>
-      <main id="main-content" className="flex flex-1 flex-col pt-16" tabIndex={-1}>
+    <SettingsProvider>
+      <a className="skip-link" href="#main-content">
+        {site.cs.ui.skip}
+      </a>
+      <HomeLink />
+
+      <main id="main-content" tabIndex={-1} data-interactive={interactive}>
         <Outlet />
       </main>
-      <Footer />
-    </>
+    </SettingsProvider>
+  );
+};
+
+const HomeLink = () => {
+  const play = useSfx();
+  return (
+    <Link
+      {...mainMenuDestination}
+      aria-label={site.cs.ui.home}
+      className="home-link"
+      onClick={() => play("back")}
+    >
+      <ArtworkImage
+        asset="logo"
+        sizes="(max-width: 640px) 80px, 96px"
+        className="brand-symbol"
+        alt=""
+      />
+    </Link>
   );
 };
 
@@ -59,27 +76,16 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
+      { property: "csp-nonce", content: getCspNonce() },
       {
         name: "viewport",
         content: "width=device-width, initial-scale=1, viewport-fit=cover",
       },
-      { name: "theme-color", content: "#808080" },
-      { title: site.seo.defaultTitle },
-      {
-        name: "description",
-        content: site.seo.defaultDescription,
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: site.seo.siteName },
-      { property: "og:title", content: site.seo.defaultTitle },
-      { property: "og:description", content: site.seo.defaultDescription },
-      { property: "og:url", content: site.seo.siteUrl },
+      { name: "theme-color", content: "#1c1d1e" },
       { property: "og:image", content: `${site.seo.siteUrl}${site.seo.ogImage}` },
       { property: "og:image:width", content: String(site.seo.ogImageWidth) },
       { property: "og:image:height", content: String(site.seo.ogImageHeight) },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: site.seo.defaultTitle },
-      { name: "twitter:description", content: site.seo.defaultDescription },
       { name: "twitter:image", content: `${site.seo.siteUrl}${site.seo.ogImage}` },
     ],
     links: [
@@ -90,14 +96,18 @@ export const Route = createRootRoute({
   component: RootComponent,
   shellComponent: RootDocument,
   notFoundComponent: () => (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-      <h1 className="font-graffiti neon-text-dim" style={{ fontSize: "clamp(3rem, 10vw, 6rem)" }}>
-        404
-      </h1>
-      <p className="text-[--text-secondary]">Stránka nenalezena</p>
-      <a href="/" className="btn-neon-metal">
-        Domů
-      </a>
-    </div>
+    <>
+      <title>{site.seo.pages.notFound.title}</title>
+      <meta name="robots" content="noindex, follow" />
+      <Scene>
+        <div className="not-found">
+          <h1>404</h1>
+          <p>{site.cs.ui.notFound}</p>
+          <Link {...mainMenuDestination} className="btn-neon">
+            {site.cs.ui.homeCta}
+          </Link>
+        </div>
+      </Scene>
+    </>
   ),
 });

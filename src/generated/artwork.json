@@ -1,0 +1,100 @@
+{
+  "room": {
+    "src": "/images/optimized/room-320-da99bdeafbf2.webp",
+    "srcSet": "/images/optimized/room-320-da99bdeafbf2.webp 320w, /images/optimized/room-576-743fd28aedc8.webp 576w, /images/optimized/room-640-f9806d5cc210.webp 640w, /images/optimized/room-927-50d8c4f99ebf.webp 927w",
+    "width": 927,
+    "height": 1697,
+    "bytes": 24344
+  },
+  "lukas-person": {
+    "src": "/images/optimized/lukas-person-320-e0212126a47a.webp",
+    "srcSet": "/images/optimized/lukas-person-320-e0212126a47a.webp 320w, /images/optimized/lukas-person-640-c08530189768.webp 640w, /images/optimized/lukas-person-960-d309600ed8e6.webp 960w",
+    "width": 1122,
+    "height": 1402,
+    "bytes": 19610
+  },
+  "lukas-photo": {
+    "src": "/images/optimized/lukas-photo-320-514201950861.webp",
+    "srcSet": "/images/optimized/lukas-photo-160-b1c1300bd859.webp 160w, /images/optimized/lukas-photo-240-cce84e5e42ee.webp 240w, /images/optimized/lukas-photo-320-514201950861.webp 320w, /images/optimized/lukas-photo-640-5943d9f8bc88.webp 640w",
+    "width": 751,
+    "height": 853,
+    "bytes": 14728
+  },
+  "filas-person": {
+    "src": "/images/optimized/filas-person-320-af873e052802.webp",
+    "srcSet": "/images/optimized/filas-person-320-af873e052802.webp 320w, /images/optimized/filas-person-640-9fbac4c6601e.webp 640w, /images/optimized/filas-person-960-e6660710c12b.webp 960w",
+    "width": 1122,
+    "height": 1402,
+    "bytes": 16342
+  },
+  "filas-photo": {
+    "src": "/images/optimized/filas-photo-320-af4f7ec04b36.webp",
+    "srcSet": "/images/optimized/filas-photo-160-f6d5a709b645.webp 160w, /images/optimized/filas-photo-240-48137017cf0c.webp 240w, /images/optimized/filas-photo-320-af4f7ec04b36.webp 320w, /images/optimized/filas-photo-640-e150101c4926.webp 640w",
+    "width": 1024,
+    "height": 1280,
+    "bytes": 28718
+  },
+  "freezer-person": {
+    "src": "/images/optimized/freezer-person-320-7492a159e23f.webp",
+    "srcSet": "/images/optimized/freezer-person-320-7492a159e23f.webp 320w, /images/optimized/freezer-person-640-f505bfface51.webp 640w, /images/optimized/freezer-person-960-6cd756827548.webp 960w",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 21904
+  },
+  "freezer-photo": {
+    "src": "/images/optimized/freezer-photo-320-eedb5eb2436a.webp",
+    "srcSet": "/images/optimized/freezer-photo-160-c8db9d4bc954.webp 160w, /images/optimized/freezer-photo-240-b8d872e477b6.webp 240w, /images/optimized/freezer-photo-320-eedb5eb2436a.webp 320w, /images/optimized/freezer-photo-640-ad698826992d.webp 640w",
+    "width": 1224,
+    "height": 1280,
+    "bytes": 23254
+  },
+  "razor": {
+    "src": "/images/optimized/razor-86-d51c1f9b4d27.webp",
+    "srcSet": "/images/optimized/razor-86-d51c1f9b4d27.webp 86w, /images/optimized/razor-172-7bfa1d4ef720.webp 172w",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1660
+  },
+  "logo": {
+    "src": "/images/optimized/logo-64-3fa134bc3952.webp",
+    "srcSet": "/images/optimized/logo-64-3fa134bc3952.webp 64w",
+    "width": 64,
+    "height": 64,
+    "bytes": 1404
+  },
+  "shop": {
+    "src": "/images/optimized/shop-320-e2e906271119.webp",
+    "srcSet": "/images/optimized/shop-320-e2e906271119.webp 320w, /images/optimized/shop-640-77d3a9e00227.webp 640w",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 30066
+  },
+  "lukas-whistle": {
+    "src": "/images/optimized/lukas-whistle-320-00421cc43cfa.webp",
+    "srcSet": "/images/optimized/lukas-whistle-320-00421cc43cfa.webp 320w, /images/optimized/lukas-whistle-640-deb900af4d1f.webp 640w",
+    "width": 1122,
+    "height": 1402,
+    "bytes": 19478
+  },
+  "filas-kickflip": {
+    "src": "/images/optimized/filas-kickflip-1600-aadf993969c5.webp",
+    "srcSet": "/images/optimized/filas-kickflip-1600-aadf993969c5.webp 1600w",
+    "width": 1600,
+    "height": 768,
+    "bytes": 169068
+  },
+  "filas-pause": {
+    "src": "/images/optimized/filas-pause-320-bb61e239504a.webp",
+    "srcSet": "/images/optimized/filas-pause-320-bb61e239504a.webp 320w, /images/optimized/filas-pause-640-45a1b06f01b7.webp 640w",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 23598
+  },
+  "filas-deck": {
+    "src": "/images/optimized/filas-deck-124-04e23f0c23bf.webp",
+    "srcSet": "/images/optimized/filas-deck-124-04e23f0c23bf.webp 124w",
+    "width": 124,
+    "height": 347,
+    "bytes": 2302
+  }
+}
